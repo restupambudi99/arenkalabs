@@ -1,0 +1,27 @@
+name: Validasi Arenka Labs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Uji, periksa, dan bangun
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+      - name: Siapkan Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Jalankan pengujian
+        run: npm test
+      - name: Periksa kode
+        run: npm run check
+      - name: Bangun aplikasi
+        run: npm run build
