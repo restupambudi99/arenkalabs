@@ -94,3 +94,9 @@ Artefak inspeksi `.upstream`, dependency, hasil build, state lokal, dan kunci bo
 - Instalasi npm melaporkan 4 advisory moderat pada dependency transitif. Tidak menjalankan pembaruan paksa yang mengubah pin EmDash.
 
 Integrasi hostname main dan service binding dilakukan oleh agen utama; probe di atas menguji CMS melalui service binding remote lokal, bukan bukti bahwa konfigurasi proxy main terbaru telah dideploy.
+
+## Perbaikan origin formulir bootstrap — 14 Desember 2026
+
+Header `Referrer-Policy: no-referrer` pada halaman bootstrap membuat POST formulir browser membawa origin `null` dan ditolak sebelum validasi kunci. Kebijakan diganti menjadi `strict-origin-when-cross-origin`; pemeriksaan origin tetap ketat.
+
+CMS telah dideploy ulang pada versi `0a05a4d1-6770-4db5-af3b-7f173d9404aa`. Empat tes CMS, typecheck (0 error/warning), dan build lulus. Uji browser input palsu kini menampilkan `Kunci tidak valid`, sehingga origin same-site sudah lolos pemeriksaan. Probe produksi origin sendiri menghasilkan 403 untuk kunci palsu; origin asing dan `null` tetap 403 `Origin ditolak`. Kunci operator pengguna tidak dibaca atau dipakai untuk pengujian. Pendaftaran passkey tetap dilakukan pengguna.

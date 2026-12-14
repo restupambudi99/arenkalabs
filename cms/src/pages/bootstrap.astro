@@ -2,7 +2,9 @@
 import { env } from 'cloudflare:workers';
 import { matchesBootstrapToken } from '../lib/bootstrap';
 Astro.response.headers.set('Cache-Control', 'no-store');
-Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+// no-referrer membuat Origin POST formulir menjadi null di browser.
+// Gunakan kebijakan ini agar kiriman same-origin tetap dapat diverifikasi.
+Astro.response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 let invalid = false;
 if (Astro.request.method === 'POST') {
   const expectedOrigin = (env as unknown as { EMDASH_SITE_URL?: string }).EMDASH_SITE_URL ?? Astro.url.origin;

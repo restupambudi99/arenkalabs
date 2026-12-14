@@ -30,3 +30,9 @@ Lihat [deployment](deployment.md), [backlog](backlog.md), [design](design.md), d
 
 Commit implementasi 7b91818002de7dcd9cbc331cac17cd7df630e318 telah di-push. Kedua job aplikasi dan CMS pada GitHub Actions run 49266322207 berhasil. Notion memuat laporan commit dan CI final. Pendaftaran passkey admin serta login/sinkronisasi produksi masih menunggu pengguna.
 
+
+## Perbaikan origin formulir bootstrap — 14 Desember 2026
+
+Header `Referrer-Policy: no-referrer` pada halaman bootstrap membuat POST formulir browser membawa origin `null` dan ditolak sebelum validasi kunci. Kebijakan diganti menjadi `strict-origin-when-cross-origin`; pemeriksaan origin tetap ketat.
+
+CMS telah dideploy ulang pada versi `0a05a4d1-6770-4db5-af3b-7f173d9404aa`. Empat tes CMS, typecheck (0 error/warning), dan build lulus. Uji browser input palsu kini menampilkan `Kunci tidak valid`, sehingga origin same-site sudah lolos pemeriksaan. Probe produksi origin sendiri menghasilkan 403 untuk kunci palsu; origin asing dan `null` tetap 403 `Origin ditolak`. Kunci operator pengguna tidak dibaca atau dipakai untuk pengujian. Pendaftaran passkey tetap dilakukan pengguna.
