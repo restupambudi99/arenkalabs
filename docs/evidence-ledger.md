@@ -1,12 +1,12 @@
 # Ledger bukti
 
-Tanggal observasi yang disampaikan agen utama: **14 Desember 2026**. Sumber UI: [Content Labs](https://app.onlinebuku.com/content-labs). Ledger ini menyalin ringkasan observasi yang diberikan dalam penugasan, bukan hasil penelusuran browser ulang oleh agen dokumentasi. Tidak ada klaim bahwa tautan sumber tetap memiliki tampilan yang sama.
+Tanggal observasi: **14 Desember 2026**. Sumber UI: [Content Labs](https://app.onlinebuku.com/content-labs). Ledger merangkum catatan observasi browser; tidak dilakukan penelusuran ulang untuk revisi dokumentasi ini. Tidak ada klaim bahwa tautan sumber tetap memiliki tampilan yang sama.
 
 `UI-*` adalah label observasi UI internal. Label ini bukan REA Evidence ID dan bukan referensi artefak forensik. Analisis REA CLI berikut terpisah dari bukti UI dan tidak menggantikan observasi browser.
 
 ## Metadata analisis REA CLI
 
-Analisis agen utama berhasil; metadata berikut dibaca dari JSON lokal, tanpa menyalin source upstream. Cakupan input menurut serah terima adalah **dua modul JavaScript publik**, bukan seluruh aplikasi atau backend.
+Analisis CLI berhasil; metadata berikut dibaca dari JSON lokal tanpa menyalin source upstream. Cakupan input adalah **dua modul JavaScript publik**, bukan seluruh aplikasi atau backend.
 
 | Metadata | Nilai |
 | --- | --- |
@@ -23,7 +23,7 @@ Digest di atas adalah digest subjek direktori analisis, bukan klaim digest berka
 
 REA membaca JavaScript sebagai teks inert; bootstrap bundle tidak dieksekusi. Hubungan impor, endpoint, dan penyimpanan statis tidak membuktikan eksekusi runtime, kontrak API server, skema backend, atau persistence sebenarnya. Cakupan graph tidak lengkap; ekspresi dinamis dapat tidak terselesaikan.
 
-`evidence/rea-analysis.json` merupakan artefak mentah lokal yang **diabaikan Git** (status ignore diperiksa pada tugas dokumentasi). Jangan memasukkannya atau source upstream ke repositori publik. Hanya metadata dan ringkasan batas analisis dicatat di sini.
+`evidence/rea-analysis.json` merupakan artefak mentah lokal yang **diabaikan Git** (status ignore telah diperiksa). Jangan memasukkannya atau source upstream ke repositori publik. Hanya metadata dan ringkasan batas analisis dicatat di sini.
 
 ## Observasi UI
 
@@ -40,19 +40,19 @@ REA membaca JavaScript sebagai teks inert; bootstrap bundle tidak dieksekusi. Hu
 | UI-009 | Gemini key tidak tersedia saat observasi | Eksekusi AI sebenarnya tidak diketahui; bukan bukti AI selalu tidak tersedia |
 | UI-010 | Backend, storage, dan API sumber tidak teramati | Tidak boleh menyimpulkan teknologi atau endpoint sumber |
 
-## Keputusan proyek, bukan observasi sumber
+## Implementasi mandiri dan verifikasi
 
-- Implementasi mandiri: JavaScript ESM, Node.js 24, server statis lokal port 4173, nol dependensi runtime aplikasi utama.
-- Persistence lokal: localStorage untuk produk, galeri, planner, dan tema.
-- Output afiliasi lokal: templat manual yang diberi label jelas; tanpa klaim AI atau prediksi.
-- Cloud yang diminta pengguna: Workers, D1, Cloudflare Access, `/api/state`, record per pemilik, dan hostname final `labs.arenka.biz.id`.
-- CMS yang diminta pengguna: EmDash 1.7.1 untuk templat editorial/panduan dalam `cms/` sebagai Astro/Worker terpisah; penyimpanan CMS terpisah dari D1 aplikasi. Mount `/cms` versus hostname terpisah belum final.
-- Pin tool deployment: Wrangler 4.173.1. Versi Wrangler dan EmDash berdasarkan verifikasi npm agen utama pada 14 Desember 2026 yang disampaikan dalam penugasan; agen dokumentasi tidak mengklaim verifikasi npm ulang berhasil.
+Keputusan proyek: JS ESM/Node 24 tanpa dependensi runtime aplikasi utama, localStorage, Workers + D1, dan CMS EmDash 1.7.1 terpisah. Wrangler dipin 4.173.1. Versi tool berasal dari verifikasi npm tanggal 14 Desember 2026. Kontrak autentikasi final tersedia di [architecture](architecture.md); bukan bukti teknologi layanan sumber.
 
-## Status integrasi eksternal
+| Hasil | Cakupan |
+| --- | --- |
+| Deployment | labs.arenka.biz.id; versi tercatat 00cb282b-bcef-40c6-aafc-7554f2321088 |
+| D1 | arenkalabs tersedia; skema workspace_state diterapkan lewat console (618 ms, query 0,53 ms), migrasi kemudian tercatat berhasil lewat Wrangler |
+| Root | 11 tes lulus termasuk isolasi dengan SQLite nyata; check/build lulus |
+| UI | Generator Tumbler Arenka, simpan galeri, planner 7 hari; produk→script, teleprompter Jeda, afiliasi 5 diuji |
+| Visual | Lint UI 0/0; desktop ditinjau manual; inspector timeout CDP Page.enable; mobile belum terverifikasi karena clientWidth tetap 1581 |
+| GitHub | Push awal commit 5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff; CI run 49264309773 berhasil untuk commit itu |
+| Notion | Progres awal, milestone 2, dan milestone 3 berhasil ditulis serta terlihat via browser; connector tetap object_not_found |
+| CMS | Deploy dan integrasi root berhasil; 4/4 tes, check 0 error, build lulus; D1 CMS 99 migrasi, 2 koleksi |
 
-Target GitHub adalah repositori publik `restupambudi99/arenkalabs`; konfigurasi remote tidak membuktikan push atau rilis berhasil. Halaman Notion `4368d523635c80e296b4c315f03f8964` mengembalikan `object_not_found` melalui connector menurut penugasan. Penyebab error connector belum diketahui. Menurut pembaruan agen utama, fallback CUA browser **berhasil menulis progres awal dan hasilnya terlihat pada halaman target yang persis diminta**. Ini keberhasilan melalui browser, bukan pemulihan connector. [Catatan Notion](notion-progress.md) memisahkan status progres awal dari revisi lokal terbaru yang belum dikonfirmasi tersinkron. Pengguna menyatakan Cloudflare sudah login di browser Codex; proses npx Wrangler whoami masih menunggu hasil. Worker utama siap dan 8/8 tes, check, serta build lulus menurut agen utama; DNS dan deploy cloud belum dikonfirmasi.
-
-## Bukti implementasi yang dilaporkan agen utama
-
-Pembaruan 14 Desember 2026: D1 arenkalabs dibuat melalui browser Cloudflare pada akun `df5ba4fe4d3e63a428fec0550589eb8e`, database ID `088ab0b9-dc92-4ac8-8e14-ea345480ceea`, dan ID konfigurasi Wrangler diperbarui. Skema 0001 workspace_state diterapkan lewat console dengan respons sukses 618 ms (query 0,53 ms). Agen utama juga melaporkan 8/8 tes, check/build lulus, serta uji UI lokal generator Tumbler Arenka, save ke galeri, dan planner 7 hari. Ini laporan implementasi mandiri, bukan observasi UI sumber dan bukan Evidence ID REA tambahan. Worker belum dideploy.
+Hasil implementasi ini tidak diberi label UI sumber atau Evidence ID REA baru. CI awal bukan bukti job CMS terbaru lulus; versi deployment tercatat bukan bukti semua revisi berikutnya sudah terdeploy. Tidak ada klaim aksesibilitas otomatis lulus. Resource aktual ada di [deployment](deployment.md); keputusan desain dan batas visual ada di [design](design.md).

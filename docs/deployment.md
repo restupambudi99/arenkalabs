@@ -1,75 +1,60 @@
-# Deployment Cloudflare Workers + D1
+# Deployment
 
-**Status: belum ada keberhasilan deployment yang dikonfirmasi.** Worker utama sudah siap menurut agen utama; 8/8 tes, check, dan build dilaporkan lulus. Panduan ini disiapkan untuk langkah operasional berikutnya. Tidak ada perintah deployment yang dijalankan oleh tugas dokumentasi.
+Aplikasi berhasil dideploy pada custom domain [labs.arenka.biz.id](https://labs.arenka.biz.id). Versi tercatat: 00cb282b-bcef-40c6-aafc-7554f2321088. Catatan versi ini tidak menyatakan seluruh perubahan berikutnya sudah terdeploy. CMS arenkalabs-cms sudah dideploy; integrasi root berhasil dengan binding DB, CMS, dan ASSETS. Probe produksi selesai: health 200, editorial 200, state anonim 401, bootstrap 200, setup langsung 503.
 
-## Resource dan penerapan yang sudah berhasil
+## Resource aktual
 
-Status berdasarkan pembaruan agen utama tanggal 14 Desember 2026:
-
-| Komponen | Hasil aktual |
+| Komponen | Nilai / hasil |
 | --- | --- |
-| Akun Cloudflare | `df5ba4fe4d3e63a428fec0550589eb8e` |
-| Nama D1 | `arenkalabs` |
-| Database ID | `088ab0b9-dc92-4ac8-8e14-ea345480ceea` |
-| Pembuatan | Berhasil melalui browser Cloudflare yang sudah login |
-| Konfigurasi Wrangler | Database ID sudah diperbarui menurut agen utama |
-| Skema 0001 | `workspace_state` diterapkan melalui D1 console; respons sukses 618 ms, query 0,53 ms |
-| Validasi lokal | 8/8 tes, check, dan build lulus; UI generator Tumbler Arenka, save ke galeri, dan planner 7 hari diuji |
-| Deploy Worker | **Belum dilakukan** |
+| Akun Cloudflare | df5ba4fe4d3e63a428fec0550589eb8e |
+| D1 aplikasi | arenkalabs |
+| Database ID | 088ab0b9-dc92-4ac8-8e14-ea345480ceea |
+| Skema awal | 0001 workspace_state diterapkan melalui D1 console; respons sukses 618 ms, query 0,53 ms |
+| Migrasi Wrangler | Berhasil dicatat |
+| Konfigurasi | Database ID diperbarui dalam konfigurasi Wrangler |
+| Versi tool | Wrangler 4.173.1; EmDash 1.7.1 |
 
-ID akun/database adalah pengenal resource, bukan token autentikasi. Keberhasilan konsol D1 tidak membuktikan binding Worker produksi, Access, atau domain telah aktif. Skema yang diterapkan melalui console belum tentu dicatat dalam tabel riwayat migrasi Wrangler. Periksa skema aktual dan status migrasi sebelum menjalankan migrasi CLI agar tidak menerapkan ulang DDL secara membabi buta.
+ID akun/database merupakan pengenal resource, bukan kredensial. Gunakan database yang sudah ada. Penyimpanan CMS harus terpisah dari D1 aplikasi.
 
-## Prasyarat
+## Resource dan route CMS
 
-- Node.js 24 dan akses akun Cloudflare yang berwenang.
-- `worker.js`, `wrangler.jsonc`, dan `migrations/0001_initial.sql` dari agen implementasi, sudah diperiksa.
-- Hostname final aplikasi: `labs.arenka.biz.id`; verifikasi akses zone dan kesiapan DNS di Cloudflare.
-- Pengguna menyatakan Cloudflare sudah login di browser Codex. Proses `npx wrangler@4.173.1 whoami` sedang berjalan/menunggu hasil menurut agen utama; lanjutkan dari hasil proses tersebut, jangan memulai ulang atau meminta login browser ulang tanpa kebutuhan aktual.
-- CMS EmDash 1.7.1 dalam `cms/` adalah proyek Astro/Worker terpisah; rute `/cms` versus hostname terpisah belum final.
-- Aplikasi Cloudflare Access dengan kebijakan pengguna yang diizinkan; catat team domain dan Application Audience (AUD).
+Konfigurasi CMS terperinci ada di [cms/README.md](../cms/README.md). Resource khusus CMS, terpisah dari D1 aplikasi:
 
-Wrangler dipin ke **4.173.1** dan EmDash ke **1.7.1**, berdasarkan verifikasi npm agen utama tanggal 14 Desember 2026. Gunakan versi eksplisit pada perintah agar tidak mengambil versi terbaru tanpa sengaja. Toolchain CMS memiliki dependensi sendiri; kontrak nol dependensi runtime tetap berlaku untuk aplikasi utama.
+| Resource | Nilai |
+| --- | --- |
+| Worker / service binding aplikasi | arenkalabs-cms / CMS |
+| D1 CMS_DB | arenkalabs-cms, b747f47f-15e1-4276-83be-1d1279bc717e |
+| KV SESSION | 390c141d035d4a568d698dc77834bc3d |
+| R2 CMS_MEDIA | arenkalabs-cms-media |
+| Origin / Astro base | https://labs.arenka.biz.id / base / |
 
-## Urutan eksekusi
+CMS tidak memiliki hostname publik, workers.dev, atau preview URL sendiri. Root mem-proxy /_emdash/* dan /_astro/* tanpa menghapus prefix. /cms mengarah ke /_emdash/admin; /cms/panduan dipetakan ke /panduan, /cms/bootstrap ke /bootstrap. Prefix /cms dihapus hanya pada proxy /cms/*. Pertahankan header protokol dan Set-Cookie admin; pemanggilan identity internal tetap meneruskan hanya Cookie.
 
-Perintah berikut adalah runbook umum dari akar repositori. Untuk status saat ini, D1 sudah ada dan skema sudah diterapkan lewat console: **lewati pembuatan database**, periksa sesi CLI dan status skema/migrasi sebelum melanjutkan. Jalankan sesuai kebutuhan aktual:
+Deploy CMS menggunakan konfigurasi hasil build dist/server/wrangler.json melalui script CMS, bukan bundle source. Migrasi EmDash memakai mode runtime auto; periksa tabel dan riwayat setelah request pertama, jangan menerapkan skema aplikasi ke database CMS. Worker CMS berhasil dideploy; integrasi root berhasil pada versi terkini dengan binding DB, CMS, dan ASSETS.
+
+Bootstrap awal menggunakan secret operator CMS_BOOTSTRAP_TOKEN dan formulir /cms/bootstrap, dengan Origin check dan cookie bootstrap sementara. Setup resmi EmDash tetap mengharuskan pengguna mendaftarkan passkey. Jangan menaruh token pada URL, log, atau repositori; hapus secret/file/cookie bootstrap setelah setup sesuai CMS README.
+
+## Autentikasi dan service binding
+
+Kontrak final ada di [architecture.md](architecture.md). Jika konfigurasi ACCESS tersedia, aplikasi mewajibkan JWT tanpa fallback. Jika tidak tersedia, gunakan service binding CMS /api/identity dengan hanya header Cookie; wajib 2xx dan id string dari sesi CMS tervalidasi. Owner aplikasi diberi namespace emdash:<id>. Tidak perlu enrollment Access untuk cabang CMS; jangan mengisi konfigurasi Access sembarang karena itu memilih cabang JWT wajib.
+
+Setelah Worker CMS siap, cocokkan service binding aplikasi dengan Worker CMS aktual dan uji login/session lintas komponen. Jangan menyatakan integrasi produksi selesai hanya berdasarkan tes lokal. /api/health dan editorial published-only bersifat publik; state tetap privat, PUT memeriksa origin dan CAS.
+
+## Operasional
+
+Gunakan Node.js 24. Pemeriksaan root tidak memasang dependensi runtime:
 
 ```sh
 npm test
 npm run check
 npm run build
 npx wrangler@4.173.1 whoami
-```
-
-Jika `whoami` menunjukkan sesi CLI belum tersedia, jalankan `npx wrangler@4.173.1 login` dan selesaikan otorisasi melalui sesi browser Cloudflare yang sudah login. Database sudah dibuat; gunakan resource di atas dan hindari pembuatan duplikat. Untuk lingkungan baru saja, pembuatan D1 dapat memakai `npx wrangler@4.173.1 d1 create arenkalabs`.
-
-Konfigurasi Wrangler sudah diperbarui ke `database_id` `088ab0b9-dc92-4ac8-8e14-ea345480ceea` menurut agen utama; periksa binding yang disiapkan di `wrangler.jsonc`. Pastikan nama binding cocok dengan yang dibaca `worker.js`, nama database `arenkalabs`, dan direktori migrasi merujuk `migrations`. Jangan menyalin ID contoh sebagai ID produksi. D1 ini hanya untuk aplikasi utama; penyimpanan CMS harus terpisah.
-
-Periksa status migrasi terlebih dahulu. Jalankan apply hanya setelah memastikan kesesuaiannya dengan skema `workspace_state` yang sudah diterapkan lewat console; jangan mengklaim apply CLI sudah berhasil.
-
-```sh
 npx wrangler@4.173.1 d1 migrations list arenkalabs --remote
 ```
 
-Untuk migrasi yang memang belum diterapkan dan sudah ditinjau:
+Login CLI hanya bila diperlukan: npx wrangler@4.173.1 login. Untuk migrasi baru yang telah ditinjau, gunakan npx wrangler@4.173.1 d1 migrations apply arenkalabs --remote. Untuk redeploy yang sudah diizinkan dan divalidasi, gunakan npx wrangler@4.173.1 deploy. Catat versi dan hasil nyata setelahnya. Jangan mengulang skema awal tanpa memeriksa riwayat migrasi.
 
-```sh
-npx wrangler@4.173.1 d1 migrations apply arenkalabs --remote
-```
-
-Set `ACCESS_TEAM_DOMAIN` ke team domain Access yang benar dan `ACCESS_AUD` ke audience aplikasi yang melindungi hostname target. Ikuti normalisasi domain pada implementasi validator. Keduanya dapat ditetapkan melalui konfigurasi environment Worker atau secret Wrangler berikut:
-
-```sh
-npx wrangler@4.173.1 secret put ACCESS_TEAM_DOMAIN
-npx wrangler@4.173.1 secret put ACCESS_AUD
-npx wrangler@4.173.1 deploy
-```
-
-Masukkan nilai melalui prompt. Jangan menaruh JWT pengguna atau kredensial Cloudflare dalam berkas publik. Catat URL dan hasil deploy yang benar-benar dikeluarkan CLI; deploy gagal atau belum dijalankan harus tetap ditandai demikian.
-
-## Subdomain dan Access
-
-Tambahkan route hostname final aplikasi di `wrangler.jsonc` setelah zone dan konfigurasi deploy diperiksa:
+Route aplikasi:
 
 ```jsonc
 "routes": [
@@ -77,25 +62,20 @@ Tambahkan route hostname final aplikasi di `wrangler.jsonc` setelah zone dan kon
 ]
 ```
 
-Deploy ulang setelah route dan konfigurasi Access sesuai. Pastikan aplikasi Access melindungi `labs.arenka.biz.id`. `/api/health` dikecualikan dari validasi JWT oleh worker; jika Access di edge juga melindungi path itu, atur kebijakan path yang sesuai agar health benar-benar publik tanpa membuka endpoint privat. Pilih kebijakan Access berdasarkan pengguna yang diizinkan.
+CMS di cms/ memiliki manifest, lockfile, build, binding, dan migrasi terpisah. Route CMS memakai domain aplikasi: /cms mengarah ke /_emdash/admin; /cms/panduan ke /panduan. Worker CMS tidak memiliki hostname publik sendiri. Pastikan base path, aset, login/callback, published-only editorial, dan service binding bekerja pada URL final sebelum menutup deployment CMS.
 
-## Deployment CMS terpisah
+## CI dan publikasi
 
-Agen utama menyiapkan EmDash 1.7.1 di `cms/` sebagai aplikasi Astro dan Worker tersendiri. Instalasi, lockfile, build, migrasi, dan konfigurasi binding mengikuti implementasi CMS final; perintah CMS belum ditetapkan dalam dokumen ini. Jangan menjalankan migrasi CMS terhadap D1 aplikasi utama.
+Push awal ke repositori publik berhasil pada commit 5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff. [CI run 49264309773](https://github.com/restupambudi99/arenkalabs/actions/runs/49264309773) berhasil untuk commit tersebut.
 
-Sebelum menetapkan rute, pilih dan verifikasi salah satu opsi: `/cms` pada `labs.arenka.biz.id` atau hostname CMS terpisah. Keputusan masih terbuka; jangan membuat DNS/route CMS berdasarkan asumsi. Periksa base path aset, routing admin, callback autentikasi, dan isolasi binding sebelum deploy. Tetapkan autentikasi editor/admin dan batas draft versus konten terbitan. Deploy serta smoke test CMS dicatat terpisah dari aplikasi utama.
+Workflow saat ini memisahkan job root dan CMS dengan Node 24. Root menjalankan npm test/check/build tanpa npm ci; tes root hanya tests/*.test.js. CMS memakai working-directory cms, cache npm dari cms/package-lock.json, lalu npm ci, npm test, npm run check, npm run build. CI awal tidak membuktikan job CMS baru sudah lulus. CI tidak menjalankan deploy karena secret deployment belum tersedia.
 
-## Verifikasi sebelum menyatakan selesai
+## Hasil deploy dan aktivasi pengguna
 
-1. Ketiga perintah validasi lokal lulus; simpan ringkasan hasil aktual.
-2. Migrasi remote terdaftar berhasil dan binding Worker menunjuk D1 yang dimaksud.
-3. Hostname menggunakan HTTPS dan memuat aplikasi; `/api/health` dapat diakses tanpa token serta tidak membocorkan konfigurasi sensitif.
-4. Semua `/api` lain menolak token hilang, kedaluwarsa, signature salah, issuer salah, atau audience salah. Kegagalan konfigurasi juga harus menolak akses.
-5. Pengguna sah dapat memakai `/api/state`. Uji dua identitas untuk memastikan produk, galeri, dan rencana tidak saling terbaca atau tertimpa, termasuk bila payload mencoba menentukan pemilik lain.
-6. Mode lokal tetap berfungsi saat cloud tidak tersedia. Gagal sinkronisasi tidak ditampilkan sebagai berhasil dan tidak menghapus data lokal.
-7. Perbarui [progress](progress.md) dengan URL nyata, tanggal, dan batas verifikasi. Jangan mencantumkan token atau isi pribadi pengguna.
-8. Setelah implementasi CMS siap, verifikasi build, login editor/admin, draft/publish templat dan panduan, serta route final. Pastikan data D1 aplikasi tetap terisolasi dan kegagalan CMS tidak merusak mode lokal aplikasi.
+Integrasi root versi `00cb282b-bcef-40c6-aafc-7554f2321088` berhasil dengan binding DB, CMS, ASSETS. CMS arenkalabs-cms berhasil dideploy; 4/4 tes, check 0 error, build lulus. D1 CMS memiliki 99 migrasi dan 2 koleksi. Root memiliki 11 tes lulus.
 
-## Gangguan dan pemulihan
+Probe CMS: editorial 200; identity anonim dan cookie palsu 401; bootstrap tanpa kunci 503; setup dengan kunci sah 200. Probe produksi setelah integrasi selesai: health 200 dengan storage/CMS configured; editorial 200 dengan templates[] dan guides[]; state anonim 401; /cms/bootstrap 200; setup langsung 503. Halaman Panduan menampilkan keadaan kosong dengan benar.
 
-Jika Access gagal, periksa team domain, audience, issuer, kebijakan hostname, dan akses JWKS. Jangan menonaktifkan validasi API privat untuk mengatasi kegagalan. Jika D1 gagal, periksa binding dan status migrasi. Pertahankan data lokal selama investigasi. Sebelum perubahan skema lanjutan atau pemulihan database, siapkan cadangan dan tinjau dampak data; dokumen ini tidak mengasumsikan rollback SQL otomatis tersedia.
+Belum ada pengguna terdaftar. Langkah fungsional tersisa adalah login/session 200 dan cloud sync produksi setelah pengguna mendaftarkan passkey sendiri melalui [bootstrap CMS](https://labs.arenka.biz.id/cms/bootstrap). Kunci operator tersedia lokal di cms/.bootstrap-token dan diabaikan Git; nilainya tidak boleh disalin ke dokumentasi, chat, URL, log, atau Notion. Ikuti CMS README untuk menghapus secret/file/cookie bootstrap setelah setup.
+
+Mobile dan aksesibilitas otomatis belum terverifikasi; keterbatasan visual ini terpisah dari keberhasilan deploy. Sebelum perubahan skema atau pemulihan D1, siapkan cadangan dan tinjau dampak data.

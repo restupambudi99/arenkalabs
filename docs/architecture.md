@@ -1,56 +1,47 @@
 # Arsitektur
 
-## Prinsip dan batas
+Arenka Labs merupakan implementasi mandiri. Observasi UI dan analisis dua modul publik tidak membuktikan teknologi backend layanan sumber. Rincian bukti tersedia di [ledger](evidence-ledger.md).
 
-Arenka Labs adalah rekonstruksi mandiri berdasarkan [observasi UI](evidence-ledger.md). Tidak ada pengetahuan terverifikasi tentang backend, storage, atau API Content Labs. Arsitektur berikut merupakan keputusan proyek sendiri, bukan rekonstruksi teknologi internal layanan sumber.
+## Komponen
 
-## Aplikasi lokal
+Aplikasi utama menggunakan vanilla JavaScript ESM tanpa dependensi runtime, server statis Node.js 24 pada port 4173, dan Worker untuk aset/API cloud. localStorage menyimpan produk, galeri, planner, dan tema. Output lokal berasal dari templat manual afiliasi dengan label yang jelas.
 
-Frontend menggunakan JavaScript ESM tanpa dependensi runtime. Server statis Node.js 24 berjalan pada port 4173 melalui `npm start`. Kontrak validasi: `npm test`, `npm run check`, `npm run build`.
+D1 aplikasi menyimpan state privat di workspace_state. Produk, galeri, dan rencana adalah koleksi logis; jangan mengasumsikan ketiganya tabel terpisah. Semua operasi state dibatasi pemilik dari autentikasi server. PUT memeriksa origin dan memakai CAS untuk mencegah pembaruan berbasis revisi lama menimpa state baru. Kegagalan atau konflik sinkronisasi harus terlihat tanpa menghapus data lokal.
 
-Delapan area navigasi mengelola beranda, skrip, rencana, Threads Shopee, FB Shopee, produk, galeri, dan akun. Produk menjadi masukan konten. Generator templat menyusun hook, scene, caption, tag, dan tips; hasil dapat disalin, diacak ulang, disimpan, dan ditampilkan sebagai teleprompter sesuai kebutuhan fitur. Galeri menampilkan hasil tersimpan dan favorit; planner mengelola rencana harian.
-
-Produk, galeri, planner, dan tema disimpan dalam localStorage browser. Data lokal terikat origin dan profil browser, dapat hilang ketika penyimpanan dibersihkan, serta belum otomatis menjadi cadangan cloud. Nama key dan skema internal mengikuti implementasi agen utama; dokumen ini tidak menetapkan nama key yang belum diperiksa.
-
-Output lokal adalah templat manual afiliasi. Tidak ada klaim eksekusi Gemini atau prediksi performa. UI harus menjelaskan batas tersebut di dekat aksi pembuatan hasil.
-
-## Cloud yang diminta
-
-Target aplikasi adalah Cloudflare Workers + D1 pada hostname final `labs.arenka.biz.id`. Agen implementasi menyiapkan `worker.js`, `wrangler.jsonc`, dan `migrations/0001_initial.sql`. Agen utama melaporkan worker utama siap, 8/8 tes lulus, serta check/build lulus. Validasi ini tidak membuktikan binding D1 produksi, Access, atau deployment sudah aktif. Tool deployment dipin ke Wrangler 4.173.1.
+CMS EmDash 1.7.1 berada di cms/ sebagai proyek Astro/Worker terpisah, dengan penyimpanan D1/KV CMS yang terpisah dari D1 aplikasi. CMS mengelola templat editorial dan panduan, termasuk status draft/published dan sesi pengguna. Toolchain CMS memiliki dependensi sendiri; Wrangler dipin 4.173.1. CMS arenkalabs-cms berhasil dideploy dan binding CMS pada Worker aplikasi telah aktif bersama DB dan ASSETS. Route berada pada domain aplikasi. CMS: 4/4 tes, check 0 error, build lulus.
 
 ```mermaid
 flowchart LR
-  U[Browser] --> L[localStorage]
-  U --> W[Workers: aset dan API]
-  A[Cloudflare Access] --> W
-  W --> J[JWKS dan validasi JWT]
-  W --> D[(D1: produk, galeri, rencana per pemilik)]
-  U --> C[CMS EmDash: Astro Worker terpisah]
-  C --> S[(Penyimpanan CMS terpisah)]
+  B[Browser] --> L[localStorage]
+  B --> W[Worker aplikasi]
+  W --> D[(D1 workspace_state per owner)]
+  W --> C[Service binding CMS]
+  C --> S[(D1/KV CMS)]
 ```
 
-Sinkronisasi opsional memakai `/api/state`. Metode HTTP, payload, dan respons harus mengikuti implementasi final; dokumen ini tidak mengarang kontraknya. Tema tetap termasuk persistence lokal; sinkronisasi tema belum ditetapkan.
+## Routing CMS
 
-Semua endpoint `/api` dilindungi JWT Cloudflare Access kecuali `/api/health`. Worker memvalidasi JWT melalui JWKS dan Web Crypto, termasuk tanda tangan, issuer, audience, dan masa berlaku. `ACCESS_TEAM_DOMAIN` serta `ACCESS_AUD` wajib dikonfigurasi sebelum API privat digunakan. Saat konfigurasi atau validasi gagal, API privat harus menolak akses.
+Worker aplikasi mengikat service arenkalabs-cms sebagai CMS. Astro memakai base /, origin publik labs.arenka.biz.id; Worker CMS tidak menyediakan hostname publik sendiri. /cms mengarah ke /_emdash/admin, /cms/panduan diproxy ke /panduan, dan /cms/bootstrap ke /bootstrap. /_emdash/* dan /_astro/* mempertahankan prefix. /api/identity adalah pemeriksaan sesi internal lewat service binding. Detail resource, bootstrap, dan routing ada di [CMS README](../cms/README.md).
 
-Identitas pemilik diambil dari token terverifikasi, bukan dari body atau query yang dapat dipilih pengguna. Operasi baca, tulis, ubah, dan hapus D1 harus selalu dibatasi pemilik. Koleksi cloud mencakup produk, galeri, dan rencana; skema fisik mengikuti migrasi implementasi.
+## Kontrak autentikasi final
 
-## Sinkronisasi dan kegagalan
+authenticate() memilih cabang berdasarkan konfigurasi server:
 
-Mode lokal harus tetap dapat digunakan ketika cloud belum dikonfigurasi. Kegagalan autentikasi atau jaringan harus ditampilkan sebagai kegagalan sinkronisasi, bukan keberhasilan. Jangan menghapus data lokal setelah kegagalan cloud. Kebijakan penggabungan konflik, arah sinkronisasi, dan pemulihan perlu ditetapkan serta diuji sebelum menyatakan sinkronisasi aman untuk penggunaan produksi.
+1. Jika konfigurasi ACCESS tersedia, JWT wajib divalidasi. Token hilang atau tidak sah ditolak tanpa fallback CMS. Validator JWT memeriksa signature, issuer, audience, dan masa berlaku melalui JWKS/Web Crypto.
+2. Jika konfigurasi ACCESS tidak tersedia, panggil CMS /api/identity melalui service binding. Hanya header Cookie dari permintaan pengguna yang diteruskan. Respons harus 2xx dan memuat id bertipe string; selain itu autentikasi gagal. Owner aplikasi menjadi emdash:<id>.
 
-Hostname final telah diberikan: `labs.arenka.biz.id`. Pengguna menyatakan Cloudflare sudah login di browser Codex. Proses npx Wrangler whoami masih menunggu hasil. Sesi browser tidak membuktikan database ID sudah terikat, Access siap, atau domain telah aktif. Status saat dokumentasi disusun: **belum ada keberhasilan deploy yang dikonfirmasi**. Urutan operasional ada di [deployment.md](deployment.md).
+Pada CMS, /api/identity mengambil identitas dari locals.user. Nilai tersebut dihasilkan middleware yang memvalidasi sesi terhadap D1/KV, bukan menerima id dari browser atau payload aplikasi. Service binding dan sesi CMS harus tersedia untuk pengujian cloud menyeluruh. Tidak perlu enrollment Cloudflare Access untuk menggunakan jalur sesi CMS. Access belum di-enroll; onboarding pemilihan paket tidak menjadi prasyarat jalur ini.
 
-## CMS editorial EmDash
+## Batas publik dan privat
 
-Gunakan EmDash **1.7.1** dalam proyek Astro/Worker terpisah di `cms/`, sedang diimplementasikan agen CMS dalam `cms/*`. Versi EmDash dan Wrangler berasal dari verifikasi npm agen utama tanggal 14 Desember 2026. Dependensi dan proses build CMS terpisah dari kontrak aplikasi vanilla JS tanpa dependensi runtime.
+| Endpoint | Akses dan kontrak |
+| --- | --- |
+| /api/health | Publik |
+| /api/editorial | Publik, sengaja dirutekan sebelum autentikasi; hanya konten published |
+| /api/state | Privat, owner dari identitas terverifikasi; PUT memeriksa origin dan CAS |
 
-CMS mengelola templat editorial dan panduan yang ditulis untuk Arenka Labs. CMS tidak menggantikan D1 aplikasi untuk produk, galeri, atau planner per pemilik, dan tidak menyimpan source upstream. Resource, binding, kredensial, dan migrasi CMS harus dipisahkan dari D1 aplikasi.
+Endpoint editorial tidak boleh membocorkan draft atau state privat pengguna. Kontrak session CMS tidak menghapus pembatasan owner di aplikasi. Uji penolakan akses dan isolasi dua identitas tetap diperlukan pada lingkungan produksi setelah binding CMS final.
 
-Keputusan publikasi CMS **belum final**: mount `/cms` pada domain aplikasi atau hostname CMS terpisah ditetapkan agen utama setelah memeriksa dukungan base path, aset, callback autentikasi, dan route Worker. Diagram menunjukkan batas komponen, bukan route yang telah aktif. Autentikasi admin CMS harus ditetapkan sendiri; kontrak JWT `/api` di atas berlaku pada Worker aplikasi utama dan tidak otomatis menentukan API EmDash.
+## Batas status
 
-Cara aplikasi membaca konten terbitan CMS, skema templat/panduan, aturan draft versus published, serta kebijakan cache belum ditetapkan. Jangan mengklaim integrasi konten atau build CMS sudah berjalan sampai kontrak final dan hasil uji tersedia.
-
-## Status resource D1 aktual
-
-D1 `arenkalabs` sudah dibuat melalui browser Cloudflare; database ID `088ab0b9-dc92-4ac8-8e14-ea345480ceea` telah diisi dalam konfigurasi Wrangler menurut agen utama. Skema 0001 `workspace_state` diterapkan melalui D1 console dengan respons sukses. Nama produk/galeri/rencana di atas adalah koleksi logis; jangan menyimpulkan ketiganya memiliki tabel fisik terpisah. Penerapan skema console tidak membuktikan pencatatan migrasi CLI, isolasi pemilik pada produksi, atau binding Worker aktif. Worker belum dideploy.
+Aplikasi telah dideploy di [labs.arenka.biz.id](https://labs.arenka.biz.id), versi tercatat 00cb282b-bcef-40c6-aafc-7554f2321088. Migrasi D1 tercatat berhasil melalui Wrangler. Versi ini mencakup integrasi CMS dengan binding DB, CMS, ASSETS; sesi pengguna belum diuji sebelum passkey didaftarkan. Hasil root terbaru 11 tes lulus, termasuk isolasi dengan SQLite nyata. Rincian rilis ada di [deployment](deployment.md); hasil dan keterbatasan visual ada di [design](design.md).

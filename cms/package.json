@@ -1,0 +1,36 @@
+{
+  "name": "arenkalabs-cms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "check": "astro check",
+    "build": "astro build",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "wrangler dev --config dist/server/wrangler.json",
+    "deploy": "wrangler deploy --config dist/server/wrangler.json",
+    "bootstrap:key": "node scripts/bootstrap-key.mjs",
+    "migrations:status": "emdash migrate --from-config --status"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "14.3.1",
+    "@astrojs/react": "7.1.10",
+    "@emdash-cms/cloudflare": "1.7.1",
+    "astro": "7.3.2",
+    "emdash": "1.7.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@cloudflare/workers-types": "^4.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "~6.0.3",
+    "wrangler": "4.173.1"
+  }
+}

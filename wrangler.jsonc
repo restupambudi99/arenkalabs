@@ -4,9 +4,22 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "account_id": "df5ba4fe4d3e63a428fec0550589eb8e",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/cms/*", "/_emdash/*", "/_astro/*"] },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/cms", "/cms/*", "/_emdash/*", "/_astro/*"],
+  },
   "routes": [{ "pattern": "labs.arenka.biz.id", "custom_domain": true }],
-  "d1_databases": [{ "binding": "DB", "database_name": "arenkalabs", "database_id": "088ab0b9-dc92-4ac8-8e14-ea345480ceea", "migrations_dir": "migrations" }],
-  "observability": {"enabled": true},
-  "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arenkalabs",
+      "database_id": "088ab0b9-dc92-4ac8-8e14-ea345480ceea",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "observability": { "enabled": true },
+  "services": [{ "binding": "CMS", "service": "arenkalabs-cms" }],
+  "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" },
 }

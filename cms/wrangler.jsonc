@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arenkalabs-cms",
+  "account_id": "df5ba4fe4d3e63a428fec0550589eb8e",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./dist/client", "binding": "ASSETS" },
+  "d1_databases": [{
+    "binding": "CMS_DB",
+    "database_name": "arenkalabs-cms",
+    "database_id": "b747f47f-15e1-4276-83be-1d1279bc717e"
+  }],
+  "r2_buckets": [{ "binding": "CMS_MEDIA", "bucket_name": "arenkalabs-cms-media" }],
+  "kv_namespaces": [{ "binding": "SESSION", "id": "390c141d035d4a568d698dc77834bc3d" }],
+  "vars": { "EMDASH_SITE_URL": "https://labs.arenka.biz.id" }
+}

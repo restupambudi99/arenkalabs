@@ -1,36 +1,25 @@
 # Serah terima
 
-## Untuk agen implementasi utama
+Aplikasi dan integrasi CMS berhasil dideploy di [labs.arenka.biz.id](https://labs.arenka.biz.id), versi terkini `00cb282b-bcef-40c6-aafc-7554f2321088`. Worker aplikasi memiliki binding DB, CMS, dan ASSETS; CMS menunjuk service arenkalabs-cms. D1 aplikasi dan pencatatan migrasi workspace_state berhasil. D1 CMS memiliki 99 migrasi dan 2 koleksi.
 
-Dokumentasi mengacu pada observasi UI yang diberikan tanggal 14 Desember 2026 dan kebutuhan cloud lanjutan. Label UI-001 sampai UI-010 adalah label internal, bukan REA Evidence ID. Tidak ada klaim akses backend asli atau keberhasilan AI.
+## Validasi
 
-Implementasi yang diharapkan: vanilla JavaScript ESM, nol dependensi runtime aplikasi utama, Node.js 24, server lokal port 4173, dan perintah `npm start`, `npm test`, `npm run check`, `npm run build`. Produk, galeri, planner, serta tema menggunakan localStorage. Keluaran konten diberi label templat manual afiliasi.
+- Root: 11 tes lulus, termasuk isolasi SQLite nyata; check/build lulus.
+- CMS: 4/4 tes lulus, check 0 error, build lulus.
+- Probe CMS: editorial 200; identity anonim dan cookie palsu 401; bootstrap tanpa kunci 503; setup dengan kunci sah 200.
+- Probe produksi: health 200 dengan storage/CMS configured; editorial 200 (templates[] dan guides[]); state anonim 401; /cms/bootstrap 200; setup langsung 503. Panduan menampilkan kondisi belum ada konten dengan benar.
+- UI: generator, simpan galeri, planner 7 hari, produk→script, teleprompter Jeda, afiliasi 5 diuji. Lint 0/0 dan desktop ditinjau manual; inspector timeout CDP, mobile dan aksesibilitas otomatis belum terverifikasi.
 
-Target cloud terbaru: `worker.js`, `wrangler.jsonc`, `migrations/0001_initial.sql`, D1 untuk produk/galeri/rencana per pemilik, autentikasi Cloudflare Access, dan sinkronisasi opsional `/api/state`. Validasi JWT memakai JWKS/Web Crypto dan menutup seluruh `/api` selain `/api/health`. Hostname final adalah `labs.arenka.biz.id`. Pengguna menyatakan Cloudflare sudah login di browser Codex; periksa autentikasi Wrangler CLI secara terpisah. Status terbaru agen utama: src/ tersedia di akar, worker utama siap, 8/8 tes lulus, check/build lulus. Proses npx wrangler@4.173.1 whoami masih menunggu hasil; cloud belum dikonfirmasi dideploy.
+## Langkah pengguna yang tersisa
 
-Agen CMS sedang mengimplementasikan cms/*. CMS EmDash 1.7.1 ditempatkan di `cms/` sebagai proyek Astro/Worker terpisah untuk templat editorial dan panduan. D1 aplikasi tetap terpisah dari penyimpanan CMS. Route `/cms` versus hostname CMS terpisah belum final; tetapkan setelah memeriksa base path, aset, callback, dan autentikasi admin. Gunakan Wrangler 4.173.1; pin kedua versi berdasarkan verifikasi npm agen utama tanggal 14 Desember 2026. Sesuaikan pemeriksaan CMS dengan manifest/lockfile final, tanpa menganggap CI aplikasi utama sudah mencakup CMS.
+Belum ada pengguna CMS. Login/session 200 dan cloud sync produksi memerlukan pengguna mendaftarkan passkey sendiri. Buka [bootstrap CMS](https://labs.arenka.biz.id/cms/bootstrap), ambil kunci operator dari `cms/.bootstrap-token` lokal yang diabaikan Git, tempel hanya pada form bootstrap, lalu selesaikan setup resmi EmDash. Jangan mengirim nilai kunci ke chat, URL, log, repositori, atau Notion. Pendaftaran passkey adalah langkah manual pengguna; jangan membuat kredensial pengguna lewat agen.
 
-## Pemeriksaan penerimaan
+Setelah setup, hapus secret CMS_BOOTSTRAP_TOKEN, file lokal dan cookie bootstrap sesuai [CMS README](../cms/README.md). Kemudian verifikasi sesi 200 dan sinkronisasi state produksi. Jangan membuka ulang setup publik untuk pemulihan akun.
 
-1. Cocokkan semua format, jenis konten, navigasi, field produk, dan aksi dengan [matriks](parity-matrix.md).
-2. Uji timecode enam scene pada 15/30/60 detik, tiga hook, serta perilaku copy/save/reshuffle/teleprompter.
-3. Verifikasi jumlah hari planner, sembilan format yang dipilih, pembulatan rasio 3:2, topik, dan persistence setelah reload.
-4. Jalankan test/check/build; catat hasil dan perbaiki kegagalan sebelum mengklaim siap rilis.
-5. Uji API tanpa token dan dengan token tidak sah, lalu uji dua pemilik berbeda dan upaya memalsukan pemilik lewat payload.
-6. Dokumentasikan metode/payload `/api/state`, kebijakan konflik, dan pemulihan dari gagal sinkronisasi sesuai implementasi final.
-7. Ikuti [deployment](deployment.md) untuk labs.arenka.biz.id setelah CLI, konfigurasi Access, database ID, dan DNS diperiksa. Jangan menyatakan deploy selesai tanpa URL dan pemeriksaan aktual.
-8. Tetapkan route CMS dan kontrak konten terbitan; catat hasil build, login editor/admin, draft/publish, serta deploy CMS secara terpisah.
+## Kontrak yang dipertahankan
 
-## Integrasi dan keterbatasan
+JWT wajib tanpa fallback bila ACCESS dikonfigurasi. Jika tidak, gunakan service binding CMS /api/identity dengan hanya Cookie dan wajib 2xx + id string dari locals.user tervalidasi D1/KV; owner emdash:<id>. Health dan editorial published-only publik; state privat, PUT memeriksa origin dan CAS. Tidak perlu enrollment Access untuk jalur sesi CMS. Detail ada di [architecture](architecture.md).
 
-Remote GitHub mengarah ke [restupambudi99/arenkalabs](https://github.com/restupambudi99/arenkalabs); tugas dokumentasi tidak melakukan push. Connector halaman Notion `4368d523635c80e296b4c315f03f8964` mengembalikan `object_not_found`, tetapi fallback CUA browser berhasil menulis progres awal pada halaman yang persis diminta dan hasilnya terlihat menurut agen utama. [Status dan salinan pembaruan](notion-progress.md) membedakan keberhasilan awal dari revisi lokal berikutnya yang belum dikonfirmasi tersinkron. Tidak perlu menganggap connector pulih atau halaman hilang.
+CI root dan CMS terpisah; tidak ada deploy otomatis. Push awal commit 5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff dan CI run 49264309773 berhasil; hasil CI itu tidak mewakili semua revisi final CMS. Notion tersinkron sampai milestone 3 termasuk integrasi CMS; status push kode berikutnya mengikuti hasil aktual.
 
-Tidak ada perubahan pada source/package oleh tugas dokumentasi. Dokumen sengaja menandai pengujian dan deployment yang belum terverifikasi. Instruksi AGENTS sekarang bersifat handoff umum; batas tugas dokumentasi tidak melarang agen berikutnya melaksanakan implementasi/deploy yang telah diizinkan pengguna.
-
-REA CLI berhasil atas dua modul JS publik. [Ledger](evidence-ledger.md) mencatat Evidence ID, digest, statistik ringkas, dan batas analisis statis dari JSON lokal. `evidence/rea-analysis.json` diabaikan Git; jangan memasukkan source upstream atau JSON mentah ke repositori. Analisis tidak membuktikan eksekusi runtime atau backend sumber.
-
-## Handoff cloud dan uji UI terbaru
-
-D1 arenkalabs sudah dibuat pada akun `df5ba4fe4d3e63a428fec0550589eb8e`, database ID `088ab0b9-dc92-4ac8-8e14-ea345480ceea`. Konfigurasi Wrangler sudah diperbarui menurut agen utama. Skema 0001 workspace_state diterapkan melalui D1 console, respons sukses 618 ms dan query 0,53 ms. Jangan membuat ulang database; periksa skema serta riwayat migrasi CLI sebelum apply. Worker belum dideploy, sehingga Access/DNS dan isolasi produksi tetap membutuhkan verifikasi.
-
-8/8 tes, check, dan build tetap lulus menurut agen utama. UI lokal telah diuji untuk generator Tumbler Arenka, penyimpanan hasil ke galeri, dan planner tujuh hari. CMS masih dikerjakan agen CMS; hasil tersebut tidak meliputi build/deploy CMS.
+Source upstream, evidence/rea-analysis.json, dan kunci bootstrap tidak dipublikasikan. Metadata REA dua modul statis ada di [ledger](evidence-ledger.md).

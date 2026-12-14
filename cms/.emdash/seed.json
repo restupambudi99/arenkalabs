@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "meta": { "name": "Arenka Labs Editorial", "description": "Templat manual dan panduan editorial" },
+  "collections": [
+    {
+      "slug": "templates", "label": "Templat", "labelSingular": "Templat",
+      "supports": ["drafts", "revisions", "search"], "routable": false,
+      "fields": [
+        { "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+        { "slug": "summary", "label": "Ringkasan", "type": "text" },
+        { "slug": "category", "label": "Kategori", "type": "string" },
+        { "slug": "body", "label": "Isi templat manual", "type": "text", "required": true, "searchable": true }
+      ]
+    },
+    {
+      "slug": "guides", "label": "Panduan", "labelSingular": "Panduan",
+      "supports": ["drafts", "revisions", "search"], "routable": false,
+      "fields": [
+        { "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+        { "slug": "summary", "label": "Ringkasan", "type": "text" },
+        { "slug": "category", "label": "Kategori", "type": "string" },
+        { "slug": "body", "label": "Isi panduan", "type": "text", "required": true, "searchable": true }
+      ]
+    }
+  ]
+}

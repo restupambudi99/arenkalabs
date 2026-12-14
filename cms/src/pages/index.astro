@@ -1,0 +1,38 @@
+---
+import { readEditorial } from '../lib/published';
+let editorial;
+try { editorial = await readEditorial(); }
+catch { Astro.response.status = 503; }
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editorial — Arenka Labs</title>
+    <style>
+      body { margin: 0 auto; max-width: 760px; padding: 40px 24px; font: 18px/1.65 system-ui, sans-serif; color: #1e293b; background: #fafaf8; }
+      nav { display: flex; gap: 24px; flex-wrap: wrap; } a { color: #075985; }
+      h1 { line-height: 1.15; } h2 { margin-top: 48px; } article { border-top: 1px solid #cbd5e1; padding: 20px 0; }
+      .body { white-space: pre-wrap; overflow-wrap: anywhere; } .muted { color: #475569; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Navigasi"><a href="/">Arenka Labs</a><a href="/_emdash/admin">Kelola editorial</a></nav>
+    <h1>Panduan dan templat</h1>
+    <p class="muted">Konten terbit dari tim editorial Arenka Labs. Templat di sini disusun manual.</p>
+    {!editorial && <p role="status">CMS belum siap membaca konten. Selesaikan konfigurasi database dan penyiapan EmDash.</p>}
+    {editorial && [['Panduan', editorial.guides], ['Templat', editorial.templates]].map(([label, entries]) => (
+      <section>
+        <h2>{label}</h2>
+        {Array.isArray(entries) && entries.length === 0 && <p>Belum ada konten terbit.</p>}
+        {Array.isArray(entries) && entries.map((entry) => (
+          <article id={entry.id}>
+            <h3>{entry.title}</h3><p>{entry.summary}</p><p class="body">{entry.body}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </body>
+</html>

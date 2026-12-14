@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.upstream/
+.dev.vars
+.env
+.env.*
+!.env.example
+wrangler.local.jsonc
+.bootstrap-token
+*.log

@@ -1,0 +1,24 @@
+---
+import { env } from 'cloudflare:workers';
+import { matchesBootstrapToken } from '../lib/bootstrap';
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+let invalid = false;
+if (Astro.request.method === 'POST') {
+  const expectedOrigin = (env as unknown as { EMDASH_SITE_URL?: string }).EMDASH_SITE_URL ?? Astro.url.origin;
+  if (Astro.request.headers.get('origin') !== expectedOrigin) return new Response('Origin ditolak', { status: 403 });
+  const form = await Astro.request.formData();
+  const token = form.get('token');
+  if (typeof token === 'string' && await matchesBootstrapToken(token, (env as unknown as { CMS_BOOTSTRAP_TOKEN?: string }).CMS_BOOTSTRAP_TOKEN)) {
+    Astro.cookies.set('__Host-cms-bootstrap', token, { path: '/', secure: true, httpOnly: true, sameSite: 'strict', maxAge: 900 });
+    return Astro.redirect('/_emdash/admin/setup', 303);
+  }
+  invalid = true;
+  Astro.response.status = 403;
+}
+---
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Buka bootstrap CMS</title></head>
+<body><main><h1>Penyiapan CMS Arenka Labs</h1><p>Masukkan kunci operator sekali pakai untuk mendaftarkan passkey admin. Kunci disimpan oleh operator, bukan di repositori.</p>
+{invalid && <p role="alert">Kunci tidak valid.</p>}
+<form method="post"><label>Kunci operator <input name="token" type="password" required autocomplete="off" maxlength="256" /></label><button type="submit">Lanjut ke penyiapan EmDash</button></form></main></body></html>

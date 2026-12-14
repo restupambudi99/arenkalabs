@@ -1,36 +1,27 @@
-# Progres Arenka Labs
+# Progres
 
-Tanggal catatan: **14 Desember 2026**. Dokumen ini mencatat status yang disampaikan agen utama/pengguna; agen dokumentasi tidak mengulang pengujian atau pemeriksaan browser.
+Catatan 14 Desember 2026. Tabel berikut menggambarkan status terkini; hasil lokal, CI per commit, dan deploy per versi memiliki cakupan berbeda.
 
 | Bagian | Status |
 | --- | --- |
-| Ringkasan observasi UI | Dicatat sebagai UI-001 sampai UI-010 |
-| Arsitektur lokal dan cloud | Workers + D1 + Access; hostname final labs.arenka.biz.id |
-| CMS editorial | Agen CMS sedang mengimplementasikan cms/* dengan EmDash 1.7.1 sebagai Astro/Worker terpisah; mount /cms atau hostname terpisah belum final |
-| Versi tool | Wrangler 4.173.1 dan EmDash 1.7.1; verifikasi npm agen utama disampaikan pada 14 Desember 2026 |
-| Matriks fitur dan backlog | Disiapkan dengan kriteria penerimaan dan batas verifikasi |
-| README, AGENTS, CI | Disiapkan sesuai kontrak Node 24 dan test/check/build |
-| Implementasi aplikasi dan worker | src/ tersedia di akar; worker utama siap menurut agen utama; kesiapan deploy belum dikonfirmasi |
-| Test/check/build aplikasi | Agen utama melaporkan 8/8 tes lulus, npm run check lulus, npm run build lulus; tidak mencakup klaim build CMS atau smoke test produksi |
-| Analisis REA | CLI berhasil; dua JS publik terparse; Evidence ID dan digest aktual dicatat dalam ledger |
-| Deploy Cloudflare | Belum ada keberhasilan yang dikonfirmasi |
-| Sesi Cloudflare | Sudah login di browser Codex menurut pengguna; proses npx wrangler@4.173.1 whoami masih menunggu hasil |
-| Konfigurasi cloud | D1 arenkalabs dibuat melalui browser login; ID di wrangler config diperbarui; Access dan DNS produksi masih perlu verifikasi |
-| D1 dan skema | Database 088ab0b9-dc92-4ac8-8e14-ea345480ceea; skema 0001 workspace_state diterapkan lewat D1 console, respons sukses 618 ms, query 0,53 ms menurut agen utama |
-| Uji UI lokal | Generator dengan produk Tumbler Arenka diuji; hasil disimpan ke galeri; rencana 7 hari diuji menurut agen utama |
-| Publikasi GitHub | Target public restupambudi99/arenkalabs; push/rilis belum diverifikasi oleh tugas ini |
-| Notion | Pembaruan progres awal berhasil ditulis dan terlihat pada halaman target melalui fallback CUA browser menurut agen utama; connector tetap object_not_found. Sinkronisasi seluruh revisi lokal terbaru belum dikonfirmasi |
+| Aplikasi | src/ tersedia; vanilla JS ESM, Node 24, tanpa dependensi runtime |
+| Deployment aplikasi | Berhasil di labs.arenka.biz.id; versi 00cb282b-bcef-40c6-aafc-7554f2321088 |
+| D1 | arenkalabs tersedia; skema workspace_state dan pencatatan migrasi Wrangler berhasil |
+| Tes root | 11 tes lulus; termasuk isolasi dengan SQLite nyata |
+| Check/build root | Lulus |
+| UI lokal | Generator Tumbler Arenka, simpan ke galeri, planner 7 hari; buat produk→script, teleprompter beralih ke Jeda, hasil afiliasi 5 diuji |
+| Lint UI | 0 kegagalan, 0 peringatan setelah perubahan ikon |
+| Visual | Desktop ditinjau manual; inspector timeout CDP Page.enable; mobile belum terverifikasi karena clientWidth tetap 1581 |
+| Autentikasi | Kontrak final JWT wajib jika Access dikonfigurasi; selain itu sesi EmDash tervalidasi lewat service binding CMS; tidak perlu enrollment Access untuk jalur CMS |
+| CMS | arenkalabs-cms dan integrasi root berhasil dideploy; 4/4 tes, check 0 error, build lulus; D1 CMS 99 migrasi, 2 koleksi |
+| GitHub | Push awal commit 5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff berhasil |
+| CI awal | Run 49264309773 berhasil untuk commit awal; tidak mewakili job CMS yang baru ditambahkan |
+| CI sekarang | Job root dan CMS terpisah; tidak ada deploy |
+| REA | Dua modul JS publik dianalisis statis; metadata di ledger, raw source diabaikan Git |
+| Notion | Tersinkron sampai milestone 3 melalui browser; connector tetap object_not_found |
 
-## Batas perubahan tugas dokumentasi
+Aktivasi akun belum selesai: belum ada pengguna, sehingga **login/session 200 dan cloud sync produksi memerlukan pendaftaran passkey manual**. Probe CMS: editorial 200; identity anonim dan cookie palsu 401; bootstrap tanpa kunci 503; setup dengan kunci sah 200. Integrasi root sudah dideploy dengan DB, CMS, ASSETS; probe produksi selesai: health 200 (storage/CMS configured), editorial 200 dengan templates[] dan guides[], state anonim 401, bootstrap 200, setup langsung 503. Halaman Panduan menampilkan kondisi belum ada konten dengan benar.
 
-Perubahan hanya dalam `docs/*`, `AGENTS.md`, `README.md`, dan `.github/workflows/ci.yml`. Tidak mengubah `src`, package, worker, migrasi, atau konfigurasi deployment. Tidak melakukan penulisan ke GitHub, Notion, atau Cloudflare.
+Keterbatasan visual tetap dicatat terpisah: mobile dan aksesibilitas otomatis belum terverifikasi. Notion tersinkron sampai milestone 3, termasuk integrasi CMS dan versi final.
 
-## Langkah serah terima
-
-Agen utama perlu mencocokkan dokumentasi dengan implementasi final, mempertahankan hasil validasi yang sudah lulus dan mengulangnya bila implementasi berubah, menyelesaikan uji fitur pada [matriks](parity-matrix.md), serta mengisi kontrak `/api/state` dan kebijakan konflik berdasarkan kode aktual. Deployment mengikuti [panduan](deployment.md) pada `labs.arenka.biz.id` setelah autentikasi CLI, D1, Access, dan DNS diperiksa. Tetapkan route serta proses build/deploy CMS terpisah. Notion progres awal sudah berhasil melalui browser; catat revisi berikutnya hanya setelah benar-benar tertulis dan terlihat. Waktu tepat penulisan awal tidak disampaikan; tanggal catatan 14 Desember 2026.
-
-## Pembaruan cloud aktual
-
-D1 `arenkalabs` dibuat melalui sesi browser Cloudflare yang sudah login pada akun `df5ba4fe4d3e63a428fec0550589eb8e`. Database ID `088ab0b9-dc92-4ac8-8e14-ea345480ceea` sudah dimasukkan ke konfigurasi Wrangler menurut agen utama. Skema 0001 untuk `workspace_state` diterapkan lewat konsol D1 dan merespons sukses (618 ms; waktu query 0,53 ms). Ini bukan klaim bahwa perintah migrasi Wrangler telah dijalankan atau riwayat migrasi CLI sudah tercatat.
-
-Hasil terbaru tetap 8/8 tes, check, dan build lulus. Uji browser lokal mencakup generator Tumbler Arenka, penyimpanan hasil ke galeri, dan planner 7 hari. Cakupan ini tidak membuktikan seluruh kombinasi format/durasi, isolasi dua pemilik pada D1 produksi, atau CMS sudah lulus. **Worker belum dideploy.**
+Lihat [deployment](deployment.md), [backlog](backlog.md), [design](design.md), dan [status Notion](notion-progress.md) untuk rincian tanpa memperluas klaim hasil yang sudah tersedia.
