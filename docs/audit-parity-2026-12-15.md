@@ -77,7 +77,7 @@ Implementasi menyediakan panel key dan profil delapan field, empat operasi Gemin
 
 49/49 tes root, check dan build lulus. Tes jaringan memakai mock; SQLite lokal menguji isolasi pemilik/CAS. Browser lokal memverifikasi key uji palsu yang tersamarkan/bertahan reload/dihapus, carousel10 slide dan pemulihan hasil, galeri/modal/favorit, rencana tujuh hari tanpa topik, reader deskripsi→harga45000→produk/detail→affiliate, serta delapan kartu manual dengan penilaian struktur. Teleprompter cermin/Escape dan navigasi seluler aktual375 juga diperiksa. Tidak menguji penghapusan data produksi atau logout sesi pengguna.
 
-Deployment aplikasi `5b65e96b-2cd8-4eb7-8b64-de0d769f5717` tersedia pada custom domain. Panel key terlihat dan Muat dari cloud berhasil dengan sesi CMS yang sudah ada. Probe anonim: health/editorial200, state/AI/product-link401. CMS tidak berubah; bootstrap tetap dicabut. Hasil GitHub Actions terikat commit dan dicatat di deployment, bukan disimpulkan dari hasil lokal.
+Deployment aplikasi `1c75acb3-59b9-4848-8de9-271c65ba3b45` tersedia pada custom domain. Panel key terlihat dan Muat dari cloud berhasil dengan sesi CMS yang sudah ada. Probe anonim: health/editorial200, state/AI/product-link401. CMS tidak berubah; bootstrap tetap dicabut. Hasil GitHub Actions terikat commit dan dicatat di deployment, bukan disimpulkan dari hasil lokal.
 
 ## Pertanyaan penerimaan yang masih terbuka
 

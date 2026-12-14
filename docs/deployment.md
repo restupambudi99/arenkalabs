@@ -85,3 +85,11 @@ Probe CMS: editorial 200; identity anonim dan cookie palsu 401; bootstrap tanpa 
 Belum ada pengguna terdaftar. Langkah fungsional tersisa adalah login/session 200 dan cloud sync produksi setelah pengguna mendaftarkan passkey sendiri melalui [bootstrap CMS](https://labs.arenka.biz.id/cms/bootstrap). Kunci operator tersedia lokal di cms/.bootstrap-token dan diabaikan Git; nilainya tidak boleh disalin ke dokumentasi, chat, URL, log, atau Notion. Ikuti CMS README untuk menghapus secret/file/cookie bootstrap setelah setup.
 
 Smoke test lokal 15 Desember pada lebar aktual 375 px mencakup beranda, menu navigasi dan form affiliate tanpa overflow horizontal (clientWidth = scrollWidth = 375). Seluruh alur/perangkat dan aksesibilitas otomatis belum diverifikasi; rincian ada di [desain](design.md).  keterbatasan visual ini terpisah dari keberhasilan deploy. Sebelum perubahan skema atau pemulihan D1, siapkan cadangan dan tinjau dampak data.
+
+## Koreksi runtime Gemini dan CI
+
+Versi final aplikasi: `1c75acb3-59b9-4848-8de9-271c65ba3b45`, menggantikan rilis awal 15 Desember di atas. Compatibility date proyek 2026-12-01 belum mendukung redirect:error tanpa flag; fetch sebelumnya gagal sebelum mengirim request. Kini memakai redirect:manual dengan endpoint tetap dan tidak mengikuti redirect, sehingga key tetap tidak diteruskan ke host lain. [Dokumentasi resmi Workers](https://developers.cloudflare.com/workers/runtime-apis/request/) menjelaskan dukungan error mulai compatibility date2026-12-22 atau flag eksplisit.
+
+Uji produksi browser dengan nilai palsu yang bukan key pengguna kini mencapai penolakan Google400: UI menampilkan “Gemini menolak API key atau konfigurasi permintaan”. Nilai palsu langsung dihapus. Ini membuktikan jalur koneksi/error, bukan keberhasilan generasi dengan key nyata. 49 tes/check/build tetap lulus sesudah koreksi.
+
+Commit fitur `c08aeb2bd080ce1d08fb4c3b9c7106c371f2fc98`: kedua job [CI49422427787](https://github.com/restupambudi99/arenkalabs/actions/runs/49422427787) berhasil. Koreksi runtime dan dokumentasi dikomit terpisah; hasil CI-nya dicatat setelah run tersedia.

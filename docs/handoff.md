@@ -4,7 +4,7 @@ Status produksi historis 14 Desember 2026; revisi lokal diperbarui 15 Desember: 
 
 ## Infrastruktur
 
-- Worker aplikasi `arenkalabs`, versi aplikasi `5b65e96b-2cd8-4eb7-8b64-de0d769f5717`, binding DB, CMS, ASSETS.
+- Worker aplikasi `arenkalabs`, versi aplikasi `1c75acb3-59b9-4848-8de9-271c65ba3b45`, binding DB, CMS, ASSETS.
 - Worker `arenkalabs-cms`, versi kode penutupan bootstrap `d51911c6-a4f1-4eee-8c91-cae9edb4546d`; secret bootstrap dicabut setelah deploy.
 - D1 aplikasi menyimpan workspace per pemilik. D1 CMS terpisah dengan 99 migrasi dan dua koleksi; sesi di KV, media di R2.
 - Detail resource dan deployment: [deployment](deployment.md), [CMS README](../cms/README.md).

@@ -2,7 +2,7 @@
 
 Aplikasi mandiri untuk menyusun konten afiliasi berdasarkan observasi UI Content Labs tanggal 14 Desember 2026. Generator lokal menyediakan templat manual berlabel non-AI. Kode terbaru juga mengintegrasikan Gemini 2.5 Flash melalui API key pengguna untuk tes koneksi, poles, metadata produk dan affiliate; keberhasilan AI dengan live key di produksi belum diuji. Skor/templat bukan prediksi performa. Backend, storage, dan API layanan sumber tidak teramati.
 
-Aplikasi tersedia di [labs.arenka.biz.id](https://labs.arenka.biz.id). Deployment terbaru versi `5b65e96b-2cd8-4eb7-8b64-de0d769f5717` mencakup revisi Gemini dan kelengkapan UI 15 Desember. Repositori publik: [restupambudi99/arenkalabs](https://github.com/restupambudi99/arenkalabs), push awal commit `5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff`.
+Aplikasi tersedia di [labs.arenka.biz.id](https://labs.arenka.biz.id). Deployment terbaru versi `1c75acb3-59b9-4848-8de9-271c65ba3b45` mencakup revisi Gemini dan kelengkapan UI 15 Desember. Repositori publik: [restupambudi99/arenkalabs](https://github.com/restupambudi99/arenkalabs), push awal commit `5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff`.
 
 ## Menjalankan dan memeriksa
 

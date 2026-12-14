@@ -23,6 +23,6 @@ Target pengguna adalah kesetaraan Content Labs pada mode delapan navigasi. Audit
 | CMS/cloud/auth | Passkey aktif, bootstrap tetap dicabut; D1 privat/origin/CAS; JWT wajib bila Access dikonfigurasi | Setelah deploy baru, Muat dari cloud berhasil dengan sesi CMS. Probe anonim state/AI/product-link=401; health/editorial=200. |
 | Seluler/a11y | Tata letak responsif dan menu seluler | Smoke test lokal lebar aktual375 tanpa overflow halaman untuk beranda/menu/form affiliate. Seluruh perangkat dan aksesibilitas otomatis belum diuji. |
 
-Validasi root terakhir: **49/49 tes, check, build lulus**. Tes Gemini/marketplace menggunakan mock; SQLite lokal nyata memeriksa isolasi owner/CAS. Versi produksi baru: `5b65e96b-2cd8-4eb7-8b64-de0d769f5717`. CMS tidak diubah pada revisi ini; CI per commit dicatat di [deployment](deployment.md).
+Validasi root terakhir: **49/49 tes, check, build lulus**. Tes Gemini/marketplace menggunakan mock; SQLite lokal nyata memeriksa isolasi owner/CAS. Versi produksi baru: `1c75acb3-59b9-4848-8de9-271c65ba3b45`. CMS tidak diubah pada revisi ini; CI per commit dicatat di [deployment](deployment.md).
 
 Penerimaan tersisa: key nyata dimasukkan sendiri melalui Akun; uji sukses/error Gemini, auto-save setelah reload, pengaruh gaya, semua kombinasi format dan transisi, galeri >40, keyboard/perangkat, serta perbandingan visual rinci. Fungsi media/asisten/admin dalam bundle sumber tidak masuk cakupan tanpa bukti terjangkau pada mode ini. Jangan menyatakan semua sama persis hanya karena daftar fitur tersedia atau tes lulus.

@@ -25,7 +25,7 @@ test('test key memakai endpoint tetap, header key, tanpa persistensi atau keboco
     called++;
     assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent');
     assert.equal(options.headers['x-goog-api-key'], apiKey);
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.redirect, 'manual');
     assert.equal(options.body.includes(apiKey), false);
     assert.equal(JSON.parse(options.body).generationConfig.maxOutputTokens, 64);
     return Response.json({ candidates: [candidate('OK')] });
@@ -109,7 +109,7 @@ test('menggabungkan text parts, melewati thought dan kandidat tidak valid', asyn
 test('status upstream dan exception disanitasi tanpa menggemakan key', async () => {
   for (const status of [400, 401, 403, 404, 429, 500, 503]) {
     const response = await handleAI(request(), {}, 'owner', async () => new Response(apiKey, { status }));
-    assert.equal(response.status, [401, 403, 429].includes(status) ? status : 502);
+    assert.equal(response.status, [400, 401, 403, 429].includes(status) ? status : 502);
     assert.equal((await response.text()).includes(apiKey), false);
   }
   const response = await handleAI(request(), {}, 'owner', async () => { throw Error(apiKey); });

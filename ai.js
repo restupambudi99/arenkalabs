@@ -133,12 +133,13 @@ export async function handleAI(request, env, owner, fetcher = fetch) {
     try {
       return await Promise.race([aborted, (async () => {
         const upstream = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: 'POST', redirect: 'error', signal: controller.signal,
+          method: 'POST', redirect: 'manual', signal: controller.signal,
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify(payload),
         });
         if (!upstream.ok) {
           void upstream.body?.cancel().catch(() => {});
           if ([401, 403].includes(upstream.status)) fail(upstream.status, 'API key ditolak atau tidak memiliki izin Gemini.');
+          if (upstream.status === 400) fail(400, 'Gemini menolak API key atau konfigurasi permintaan. Periksa key dan model.');
           if (upstream.status === 429) fail(429, 'Kuota Gemini habis atau terlalu banyak permintaan. Coba lagi nanti.');
           fail(502, 'Gemini gagal memproses permintaan. Periksa model dan konfigurasi API key.');
         }
