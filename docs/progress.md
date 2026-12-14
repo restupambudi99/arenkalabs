@@ -25,3 +25,8 @@ Aktivasi akun belum selesai: belum ada pengguna, sehingga **login/session 200 da
 Keterbatasan visual tetap dicatat terpisah: mobile dan aksesibilitas otomatis belum terverifikasi. Notion tersinkron sampai milestone 3, termasuk integrasi CMS dan versi final.
 
 Lihat [deployment](deployment.md), [backlog](backlog.md), [design](design.md), dan [status Notion](notion-progress.md) untuk rincian tanpa memperluas klaim hasil yang sudah tersedia.
+
+## Verifikasi CI final
+
+Commit implementasi 7b91818002de7dcd9cbc331cac17cd7df630e318 telah di-push. Kedua job aplikasi dan CMS pada GitHub Actions run 49266322207 berhasil. Notion memuat laporan commit dan CI final. Pendaftaran passkey admin serta login/sinkronisasi produksi masih menunggu pengguna.
+

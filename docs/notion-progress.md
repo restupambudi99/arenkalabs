@@ -19,3 +19,6 @@ Belum ada pengguna terdaftar. Pengguna perlu membuka [bootstrap CMS](https://lab
 Autentikasi final: JWT wajib tanpa fallback saat ACCESS dikonfigurasi; selain itu service binding CMS /api/identity dengan sesi server tervalidasi D1/KV. Health dan editorial published-only publik; state privat, origin PUT dan CAS. Enrollment Access tidak diperlukan untuk jalur sesi CMS.
 
 Mobile belum terverifikasi karena override viewport tidak mengubah clientWidth 1581; desktop ditinjau manual, lint source UI 0/0, inspector timeout CDP. Tidak ada klaim aksesibilitas otomatis lulus. CI root/CMS terpisah tanpa deploy otomatis; keberhasilan CI awal hanya berlaku pada commit awal.
+
+Pembaruan setelah milestone 3 telah tersimpan dan terlihat di browser: commit 7b91818002de7dcd9cbc331cac17cd7df630e318 dan kedua job CI run 49266322207 berhasil. Nilai kunci operator tidak disalin.
+
