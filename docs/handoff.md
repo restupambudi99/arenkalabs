@@ -46,3 +46,5 @@ Ketepatan jumlah affiliate sumber: manual Semua formula memilih delapan angle de
 ## Rilis 15 Desember — tindak lanjut
 
 49/49 tes root, check dan build lulus. Panel key dan Muat dari cloud telah diperiksa pada versi produksi baru. Audit dan matriks diperbarui sesudah penutupan kontrol, reader, detail produk, formulir persisten, galeri, affiliate dan gaya lokal. Key nyata belum dimasukkan: pengguna mengisinya melalui Akun, bukan chat. Jangan mengambil key sumber. Berikutnya uji sukses Gemini, auto-save reload, seluruh kombinasi dan galeri >40. CMS tidak berubah.
+
+CI final kode runtime commit4ee8e40628aa17f4ff2feacffc03c2e80523b9b3: kedua job berhasil pada run49422908440. Catatan rilis dan penerimaan key sudah disimpan di Notion. Seluruh perubahan runtime terdeploy pada versi final di atas; commit dokumentasi sesudahnya tidak membutuhkan redeploy.

@@ -93,3 +93,5 @@ Versi final aplikasi: `1c75acb3-59b9-4848-8de9-271c65ba3b45`, menggantikan rilis
 Uji produksi browser dengan nilai palsu yang bukan key pengguna kini mencapai penolakan Google400: UI menampilkan “Gemini menolak API key atau konfigurasi permintaan”. Nilai palsu langsung dihapus. Ini membuktikan jalur koneksi/error, bukan keberhasilan generasi dengan key nyata. 49 tes/check/build tetap lulus sesudah koreksi.
 
 Commit fitur `c08aeb2bd080ce1d08fb4c3b9c7106c371f2fc98`: kedua job [CI49422427787](https://github.com/restupambudi99/arenkalabs/actions/runs/49422427787) berhasil. Koreksi runtime dan dokumentasi dikomit terpisah; hasil CI-nya dicatat setelah run tersedia.
+
+Koreksi runtime commit `4ee8e40628aa17f4ff2feacffc03c2e80523b9b3`: kedua job aplikasi dan CMS pada [CI49422908440](https://github.com/restupambudi99/arenkalabs/actions/runs/49422908440) selesai sukses. Hasil ini mencakup koreksi redirect/error dan 49 tes root. Commit dokumentasi sesudahnya hanya mencatat hasil verifikasi, bukan perubahan runtime/deployment.

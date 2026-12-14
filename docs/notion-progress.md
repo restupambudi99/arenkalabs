@@ -27,3 +27,7 @@ Laporan audit interim sudah ditambahkan ke halaman Notion dan diverifikasi setel
 - Revisi AI/frontend terbaru **belum dideploy dan belum diuji dengan live key Gemini**. Deployment CMS/D1 sebelumnya tetap bukti historis terpisah; belum ada klaim semua fitur sama persis.
 
 Laporan CI dan deployment final revisi ini belum ditambahkan. Statusnya akan dicatat setelah tersedia bukti commit, run CI, versi deploy dan hasil produksi yang sesuai. [Audit](audit-parity-2026-12-15.md), [matriks](parity-matrix.md) dan [desain](design.md) memuat rincian cakupan serta batas verifikasi.
+
+## Rilis dan penerimaan key — 15 Desember
+
+Catatan rilis akhir ditulis di halaman target: versi1c75acb3-59b9-4848-8de9-271c65ba3b45, kontrol key/fitur, 49tes, pemeriksaan browser/produksi, commit c08aeb2 dan4ee8e40, audit/matriks serta instruksi memasukkan key sendiri. Nilai key tidak disalin. Pembaruan CI berikutnya menegaskan kedua job run49422908440 berhasil. Key nyata dan penerimaan kesamaan penuh masih menunggu.
