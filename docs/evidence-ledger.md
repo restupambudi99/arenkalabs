@@ -50,7 +50,7 @@ Keputusan proyek: JS ESM/Node 24 tanpa dependensi runtime aplikasi utama, localS
 | D1 | arenkalabs tersedia; skema workspace_state diterapkan lewat console (618 ms, query 0,53 ms), migrasi kemudian tercatat berhasil lewat Wrangler |
 | Root | 11 tes lulus termasuk isolasi dengan SQLite nyata; check/build lulus |
 | UI | Generator Tumbler Arenka, simpan galeri, planner 7 hari; produk→script, teleprompter Jeda, afiliasi 5 diuji |
-| Visual | Lint UI 0/0; desktop ditinjau manual; inspector timeout CDP Page.enable; mobile belum terverifikasi karena clientWidth tetap 1581 |
+| Visual | Lint UI 0/0; desktop ditinjau manual; inspector timeout CDP Page.enable; percobaan mobile historis belum valid karena clientWidth tetap 1581 (disusul smoke test lokal 15 Desember aktual 375 px pada beranda/menu dan form affiliate tanpa overflow; lihat desain) |
 | GitHub | Push awal commit 5e7ace31f3c21f08e97d2874c7b2f36160a6f7ff; CI run 49264309773 berhasil untuk commit itu |
 | Notion | Progres awal, milestone 2, dan milestone 3 berhasil ditulis serta terlihat via browser; connector tetap object_not_found |
 | CMS | Deploy dan integrasi root berhasil; 4/4 tes, check 0 error, build lulus; D1 CMS 99 migrasi, 2 koleksi |

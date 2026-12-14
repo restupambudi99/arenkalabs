@@ -7,6 +7,8 @@ const types = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".json": "application/json",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
 };
 http
   .createServer(async (req, res) => {

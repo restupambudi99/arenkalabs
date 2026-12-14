@@ -27,7 +27,9 @@ Output afiliasi lokal adalah templat manual, bukan AI atau prediksi. Eksekusi Ge
 
 Root: npm test (hanya tests/*.test.js), npm run check, npm run build. CMS memiliki npm ci/test/check/build sendiri. CI memakai job terpisah; tidak ada deploy otomatis. Hasil terbaru 11 tes root lulus; CMS 5/5 tes, check 0 error, dan build lulus. Lihat [progress](docs/progress.md) dan [deployment](docs/deployment.md).
 
-Desain menggunakan design-taste-frontend, arah framed-sheet seed 40617774. Mobile belum terverifikasi karena override viewport tidak mengubah clientWidth 1581. Jangan mengklaim inspector atau aksesibilitas otomatis lulus.
+Desain awal framed-sheet seed 40617774 telah disusul permintaan pengguna menyamakan Content Labs pada 15 Desember: sidebar putih, lavender, kartu berwarna, Plus Jakarta Sans lokal berlisensi OFL. Smoke test seluler aktual375 berhasil terbatas pada beranda/menu/form affiliate. Jangan mengklaim kesamaan piksel, seluruh mobile, inspector atau aksesibilitas otomatis lulus.
+
+Revisi key/parity: root49/49 tes, check/build lulus; deployment aplikasi 5b65e96b-2cd8-4eb7-8b64-de0d769f5717. CMS tidak berubah. Key Gemini disimpan terpisah dari state (sessionStorage default, localStorage opt-in); jangan ekspor/sinkronkan/catat key. Endpoint AI privat memakai key per request, hanya ke Google lewat header. Tes jaringan memakai mock; live key belum diuji. Skor affiliate adalah heuristik struktur mandiri, bukan prediksi viral. Lihat audit dan matriks 15 Desember sebelum mengklaim parity penuh.
 
 ## CodeGraph
 

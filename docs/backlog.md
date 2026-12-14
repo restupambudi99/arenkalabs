@@ -18,6 +18,8 @@ Status selesai hanya berlaku pada cakupan hasil yang dicatat. Deploy aplikasi ti
 | P1 | Desain | Lint UI 0/0, screenshot desktop ditinjau; inspector gagal timeout CDP, perlu hasil baru bila dijalankan ulang |
 | P1 | Notion | Milestone integrasi, perbaikan origin, dan aktivasi akun/sinkronisasi/publikasi sudah tersimpan |
 
-Tidak menambah AI baru, prediksi pemasaran, atau scraping backend sumber. Source upstream tidak masuk repositori publik. Kontrak autentikasi final mendukung sesi CMS tanpa enrollment Access; konfigurasi Access bila tersedia tetap mengunci cabang JWT wajib.
+Revisi 15 Desember mengintegrasikan Gemini melalui key pengguna dan resolver metadata marketplace mandiri. Tidak mengakses backend privat sumber atau menjanjikan prediksi pemasaran. Source upstream tidak masuk repositori publik. Kontrak autentikasi final mendukung sesi CMS tanpa enrollment Access; konfigurasi Access bila tersedia tetap mengunci cabang JWT wajib.
+
+Status di tabel adalah baseline aktivasi. Revisi terbaru: 49 tes root/check/build lulus, deploy aplikasi baru, browser key/form/galeri/planner/produk/affiliate dan smoke mobile375 terverifikasi terbatas. Pekerjaan penerimaan yang tersisa dijabarkan pada [matriks terbaru](parity-matrix.md): live Gemini, pengaruh seluruh gaya, seluruh kombinasi/keyboard/perangkat, galeri>40 dan perbandingan visual rinci.
 
 Kunci bootstrap sudah dicabut dan alur setup ditutup setelah verifikasi akun aktif. P1 tambahan: tautan Live View bawaan CMS perlu route detail konten; pembacaan konten saat ini melalui Panduan studio.

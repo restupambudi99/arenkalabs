@@ -1,3 +1,6 @@
+import { handleAI } from './ai.js';
+import { handleProductLink } from './product-link.js';
+
 const json = (data, status = 200) =>
   Response.json(data, {
     status,
@@ -137,6 +140,11 @@ export async function handleState(request, env, owner) {
     products: data.state.products,
     gallery: data.state.gallery,
     plan: data.state.plan,
+    writingStyle: Object.fromEntries(
+      ['nickname','greeting','emoji','tone','character','niche','banned','example']
+        .filter(key => typeof data.state.writingStyle?.[key] === 'string')
+        .map(key => [key, data.state.writingStyle[key].slice(0,5000)]),
+    ),
   });
   const revision = crypto.randomUUID();
   const query =
@@ -216,6 +224,10 @@ export default {
         }
         if (url.pathname === "/api/state")
           return await handleState(request, env, owner);
+        if (url.pathname === "/api/ai")
+          return await handleAI(request, env, owner);
+        if (url.pathname === "/api/product-link")
+          return await handleProductLink(request);
         return json({ error: "Endpoint tidak ditemukan." }, 404);
       }
       const response = await env.ASSETS.fetch(request);

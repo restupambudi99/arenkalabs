@@ -39,8 +39,18 @@ Pada CMS, /api/identity mengambil identitas dari locals.user. Nilai tersebut dih
 | /api/health | Publik |
 | /api/editorial | Publik, sengaja dirutekan sebelum autentikasi; hanya konten published |
 | /api/state | Privat, owner dari identitas terverifikasi; PUT memeriksa origin dan CAS |
+| /api/ai | Privat, POST JSON dan origin sama; Gemini menggunakan key yang dikirim pengguna untuk satu permintaan |
+| /api/product-link | Privat, POST JSON dan origin sama; metadata HTML marketplace dengan redirect terbatas |
 
 Endpoint editorial tidak boleh membocorkan draft atau state privat pengguna. Kontrak session CMS tidak menghapus pembatasan owner di aplikasi. Uji penolakan akses dan isolasi dua identitas tetap diperlukan pada lingkungan produksi setelah binding CMS final.
+
+## Gemini dan pembacaan produk
+
+Key Gemini berada di sessionStorage secara default. Pengguna dapat memilih untuk mengingatnya di perangkat melalui penyimpanan khusus yang terpisah dari state. Key tidak disertakan dalam ekspor cadangan atau sinkronisasi D1. Browser mengirim key lewat body HTTPS ke Worker, lalu Worker mengirimnya hanya lewat header `x-goog-api-key` ke endpoint Google yang tetap. Worker tidak menyimpan atau mencatat key dan tidak meneruskannya ke marketplace. Menghapus key membersihkan kedua lokasi penyimpanan browser.
+
+`ai.js` menyediakan tes koneksi, poles script, metadata produk, dan pilihan affiliate. Model yang didukung eksplisit adalah `gemini-2.5-flash`. Respons terstruktur diperiksa sebelum dipakai; kegagalan kuota, respons tidak valid, dan timeout tampil sebagai kegagalan. Jika frontend menyediakan alternatif template, hasilnya harus tetap berlabel template, bukan keberhasilan Gemini. Tes unit menggunakan fetch simulasi; keberhasilannya bukan bukti panggilan Google dengan key pengguna.
+
+`product-link.js` membatasi host HTTPS Shopee, Tokopedia, dan TikTok; setiap redirect diperiksa kembali. Tidak mengeksekusi JavaScript halaman produk. Metadata OG hanya data penjual yang belum diverifikasi. Bila halaman diblokir, pengguna diminta mengisi deskripsi. Input halaman diperlakukan sebagai data tidak tepercaya dalam prompt AI. Pembaca teks lokal tetap dapat berjalan tanpa AI; URL pendek saja tidak menjamin nama, harga, atau detail produk tersedia.
 
 ## Batas status
 

@@ -1,6 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
 :root {
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   color: #172623;
   background: #f1f5f4;
   font-synthesis: none;
@@ -863,3 +869,99 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+/* Penyesuaian visual dari observasi referensi, implementasi mandiri. */
+:root { --bg: #eef0f8; --surface: #fff; --raised: #f7f7fc; --ink: #191922; --muted: #71717e; --border: #e8e8f0; --active: #ede8ff; --accent: #7552dd; }
+body { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+#app { grid-template-columns: 248px minmax(0,1fr); }
+aside { background: var(--surface); }
+nav a[aria-current] { color: var(--accent); border-radius: 12px; }
+main { background: var(--bg); border: 0; border-radius: 0; }
+.primary { background: #202027; color: white; border-color: #202027; border-radius: 999px; }
+button, .button { border-radius: 999px; }
+.panel, .format-card, .output, .empty, .plan-callout { background: var(--surface); border-radius: 24px; }
+.format-card { padding: 24px; }
+.result-empty, .result-head { background: var(--surface); }
+.remember-key { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.remember-key input { width: 18px; }
+.import-product { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+.mirrored { transform: scaleX(-1); }
+.gallery-preview { width: min(760px, 94vw); max-height: 85vh; padding: 28px; }
+.gallery-preview p { margin: 24px 0; }
+.toolbar select { width: auto; }
+[hidden] { display: none !important; }
+.result-section > button { margin-bottom: 12px; }
+@media(max-width:1100px) { #app { grid-template-columns: 1fr; } }
+@media(max-width:760px) { .format-card { padding: 18px; } .toolbar select { width: 100%; } }
+
+.primary:hover { background: #37333e; color: white; }
+.affiliate-shortcuts { margin-bottom: 28px; }
+.brand svg { color: var(--accent); }
+[data-theme="dark"] { --bg: #181821; --surface: #24242e; --raised: #2b2936; --active: #383048; --accent: #b79bea; }
+
+.control-field { margin-bottom: 17px; min-width: 0; }
+.control-title { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip-group button { min-height: 36px; padding: 7px 12px; font-size: 12px; background: var(--surface); }
+.chip-group button[aria-pressed="true"] { background: #202027; color: #fff; border-color: #202027; }
+.chip-platform { flex: 0 0 100%; color: var(--muted); font-size: 11px; font-weight: 600; margin-top: 8px; }
+.product-facts { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr; gap: 10px 18px; font-size: 13px; }
+.product-facts dt { color: var(--muted); }
+.product-facts dd { margin: 0; overflow-wrap: anywhere; }
+.product-summary h2 { margin: 8px 0 14px; }
+.product-summary h3 { margin-top: 22px; margin-bottom: 10px; }
+.product-summary .actions { margin-top: 22px; }
+.product-summary p, .product-summary li { overflow-wrap: anywhere; }
+.reader-intro { margin-bottom: 22px; }
+#import-summary:not(:empty) { margin-top: 24px; }
+.affiliate-section { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.affiliate-section h3 { margin-bottom: 8px; }
+.affiliate-section small { margin: 8px 0; }
+.affiliate-result .actions { margin-top: 18px; }
+.summary-ai:not(:empty) { margin-top: 24px; }
+.header-greeting { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 13px; }
+nav { margin-top: 28px; }
+.sidebar-foot { margin: auto 0 20px; padding: 18px; background: #ebe6ff; border-radius: 18px; }
+.sidebar-foot p, .sidebar-foot small { color: #3e345d; }
+.page-title { margin-bottom: 14px; }
+.platform-pills { display: flex; width: fit-content; max-width: 100%; padding: 5px; gap: 2px; background: var(--surface); border: 0; border-radius: 24px; margin: 16px 0; }
+.platform-pills button { padding: 9px 18px; border: 0; border-radius: 24px; }
+.platform-pills button[aria-pressed="true"] { background: #202027; color: #fff; }
+.format-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.format-card { min-height: 162px; padding: 18px 20px; border: 0; color: #191922; }
+.format-card:hover { color: #191922; filter: brightness(.97); }
+.format-card .card-top { margin-bottom: 12px; align-items: center; }
+.format-card h2 { font-size: 16px; margin-bottom: 4px; }
+.format-card p { font-size: 12px; min-height: 0; color: #46434f; }
+.platform-icon { width: 40px; height: 40px; background: #202027; color: #fff; border-radius: 12px; display: grid; place-items: center; font-size: 25px; font-weight: 600; }
+.platform-badge { font-size: 10px; color: #292633; background: #ffffff65; padding: 4px 9px; border-radius: 20px; }
+.format-tt_video, .format-th_carousel { background: #faa04a; }
+.format-ig_reels, .format-th_utas { background: #a8b1ff; }
+.format-ig_carousel, .format-fb_reels { background: #e6a4f1; }
+.format-ig_story, .format-fb_album { background: #a7e7d2; }
+.format-tt_caption, .format-ig_caption, .format-th_post, .format-fb_post { background: #fff; }
+[data-theme="dark"] .format-card { color: #191922; }
+@media (min-width:1600px) { .format-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width:760px) {
+  .format-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .format-card { padding: 16px; min-height: 162px; }
+  .platform-pills button { padding: 9px 14px; }
+  .chip-group button { min-height: 44px; }
+  .product-facts { grid-template-columns: 1fr; gap: 4px; }
+  .product-facts dd { margin-bottom: 10px; }
+}
+
+.home-title > div > p:empty { display: none; }
+.home-title h1 { font-weight: 800; }
+.platform-pills { width: 100%; }
+.platform-pills button { flex: 1; text-align: center; }
+.header-greeting { font-weight: 700; }
+.header-greeting .avatar { width: 44px; height: 44px; }
+.format-card h2 { font-weight: 700; }
+.home-title { margin-bottom: 14px; }
+.home-title + #view .platform-pills { margin-top: 0; margin-bottom: 16px; }
+
+.affiliate-quality { margin: 18px 0; padding: 16px; background: var(--raised); border-radius: 16px; font-size: 12px; }
+.affiliate-quality h3 { margin-bottom: 8px; }
+.affiliate-quality ul { padding-left: 18px; }
+.quality-badge { display: inline-block; padding: 5px 10px; border-radius: 20px; background: var(--active); color: var(--accent); }

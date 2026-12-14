@@ -2,6 +2,19 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { verifyAccess, handleState, authenticate } from "../worker.js";
 const encode = (x) => Buffer.from(JSON.stringify(x)).toString("base64url");
+test('AI dan pembaca link wajib memakai identitas sesi', async () => {
+  for(const path of ['/api/ai','/api/product-link']) {
+    const response = await worker.fetch(new Request('https://labs.test'+path,{method:'POST',headers:{Origin:'https://labs.test','Content-Type':'application/json'},body:'{}'}),{});
+    assert.equal(response.status,401);
+  }
+});
+test('profil tulisan disinkron dengan whitelist tanpa API key', async () => {
+  let values;
+  const DB={prepare:()=>({bind(...args){values=args;return this;},run:async()=>({meta:{changes:1}})})};
+  const request=new Request('https://labs.test/api/state',{method:'PUT',headers:{Origin:'https://labs.test','Content-Type':'application/json'},body:JSON.stringify({revision:null,state:{products:[],gallery:[],plan:[],apiKey:'DO_NOT_STORE',writingStyle:{nickname:'Kreator',tone:'Santai',example:'contoh',apiKey:'DO_NOT_STORE'}}})});
+  assert.equal((await handleState(request,{DB},'owner')).status,200);
+  const saved=JSON.parse(values[1]);assert.deepEqual(saved.writingStyle,{nickname:'Kreator',tone:'Santai',example:'contoh'});assert.equal(JSON.stringify(saved).includes('DO_NOT_STORE'),false);
+});
 test('Proxy CMS mempertahankan cookie, body, Origin dan menghapus prefix saja', async () => {
   let proxied;
   const CMS = { fetch: async req => { proxied = req; return new Response('ok', {headers:{'Set-Cookie':'session=opaque; Secure; HttpOnly'}}); } };

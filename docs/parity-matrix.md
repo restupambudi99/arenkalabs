@@ -1,28 +1,28 @@
-# Matriks kesetaraan
+# Matriks kesetaraan — 15 Desember 2026
 
-Label UI merujuk [observasi sumber](evidence-ledger.md), bukan ID REA. Tujuan kesetaraan adalah alur dan kontrol yang teramati, bukan algoritme, kualitas AI, atau teknologi backend sumber.
+Target pengguna adalah kesetaraan Content Labs pada mode delapan navigasi. Audit mencakup seluruh kontrol yang terjangkau; implementasi baru telah dideploy. **Kesamaan penuh belum dinyatakan lulus**: panggilan Gemini dengan key pengguna dan kesamaan setiap keluaran/perilaku sumber masih perlu penerimaan. Inventaris sumber ada di [audit](audit-parity-2026-12-15.md).
 
-| Area | Bukti sumber | Target dan batas verifikasi |
+| Area | Perubahan yang tersedia | Bukti dan batas |
 | --- | --- | --- |
-| Navigasi | UI-001 | Beranda, script, rencana, threads-shopee, fb-shopee, produk, galeri, akun |
-| Format | UI-002 | tt_video, tt_caption, ig_reels, ig_carousel, ig_caption, ig_story, th_utas, th_post, th_carousel, fb_reels, fb_post, fb_album |
-| Jenis | UI-003 | Review, problem solution, unboxing, before after, comparison, soft sell, POV, tips, education, myth, story, BTS |
-| Skrip | UI-004 | Tiga hook; enam scene bertimecode 15/30/60 detik; caption/tag/tips; uji generator Tumbler Arenka tersedia, bukan semua kombinasi |
-| Aksi | UI-005 | Reshuffle/copy/save/teleprompter; simpan ke galeri dan teleprompter Jeda diuji |
-| Planner | UI-006 | 7/14/30 hari, sembilan format, topik, campuran selling/general 3:2; planner 7 hari diuji, periode lain belum dinyatakan lulus |
-| Produk | UI-007 | Nama, merek, kategori, harga, komisi, URL, poin, spesifikasi, audiens, deskripsi, foto, pencarian; alur buat produk→script diuji |
-| Galeri | UI-008 | All/text/favorite; penyimpanan hasil diuji, seluruh filter/persistence belum dinyatakan lulus menyeluruh |
-| AI | UI-009 | Keluaran lokal templat manual, bukan AI/prediksi; eksekusi Gemini sumber tidak diketahui |
-| Storage | UI-010 | localStorage dan D1 merupakan keputusan mandiri; backend sumber tidak teramati |
-| Cloud/auth | Kebutuhan proyek | Deploy aplikasi dan migrasi berhasil; JWT wajib saat Access dikonfigurasi, selain itu sesi CMS; login admin dan simpan/muat D1 produksi terverifikasi untuk satu akun |
-| CMS | Kebutuhan proyek | EmDash terpisah berhasil dideploy; 5/5 tes, check/build lulus; sesi login, sinkronisasi dan siklus publikasi produksi terverifikasi |
+| Beranda/navigasi | Delapan menu, 12 format, filter platform, kartu warna dan proporsi mendekati sumber | Screenshot lokal dibandingkan dengan sumber. Identitas Arenka tetap; ikon dan beberapa detail visual berbeda. |
+| API key | Input password, simpan/ganti, tampil/sembunyi, salin, hapus, tes koneksi, opsi ingat perangkat | Form terlihat di produksi. Nilai uji palsu disimpan tersamarkan, bertahan setelah reload dan dihapus di lokal. Nilai key sumber tidak dibaca. |
+| Penyimpanan key | Sesi browser default, penyimpanan perangkat opt-in, terpisah dari state/ekspor/D1 | Tes client/server memeriksa redaksi dan whitelist. Key hanya diteruskan ke Google melalui header, tidak ke marketplace. |
+| Gemini | Test, polish, product, affiliate; model 2.5 Flash; output JSON tervalidasi dan error jujur | Jaringan diuji dengan mock. Keberhasilan live key belum diuji. Model/prompt privat sumber tidak diketahui. |
+| Gaya | Delapan field; tema terang/gelap/sistem; nama/gaya dapat disinkron ke D1 | Profil dikirim ke AI. Sapaan, larangan literal, emoji Tanpa dan penghilangan merek diterapkan pada template; contoh tulisan/karakter menjadi konteks AI. Pengaruh semua gaya belum diuji dengan live key. |
+| Script | 12 format/12 jenis, chip format/durasi/slide/utas/tone, field kondisional dan persistensi formulir/hasil | Tes mencakup seluruh format dan variasi panjang. Browser carousel 10 slide, copy controls, save dan reload hasil berhasil. Setiap kombinasi belum dibandingkan berpasangan dengan sumber. |
+| Bentuk hasil | Hook, visual/VO/teks layar/timecode, carousel/album, utas, story dengan stiker; caption/counter/alternatif pembuka | Jumlah beat mengikuti input dan batas permintaan. Template mandiri; bukan salinan kalimat/algoritme sumber. |
+| Poles AI | Versi terpisah, salin, auto-save galeri; label mengikuti hasil persist | Kontrak mock lulus. Auto-save dengan Gemini nyata dan kegagalan storage di browser belum diuji. |
+| Teleprompter | Speed 10–120, font 24–72, cermin, play/pause/reset/akhir; keyboard dan preferensi lokal | Browser membuka, cermin dan Escape berhasil; unit bukan bukti semua keyboard/perangkat lulus. |
+| Planner | 7/14/30, sembilan format, topik opsional, isi 10 produk, tanggal/ide, salin/CSV 6 kolom, buka script, persist/reset | Tes rasio dan tanggal; browser membuat tujuh hari tanpa topik dan menampilkan tanggal/ide. Rasio sumber 7=4:3, 14=8:6, 30=18:12 diterapkan. |
+| Produk | CRUD, cari, halaman detail dan edit terpisah, hasil terkait, pintasan script/dua affiliate | Browser ringkasan→simpan→detail dan produk→affiliate berhasil. Harga Rp45.000 menjadi 45000; tes desimal OG mencegah pengalian 100. |
+| Pembaca link | Teks Bagikan/deskripsi non-AI; metadata server; merek/harga/ukuran/legalitas/cara pakai/klaim/poin/catatan; salin/script/simpan/affiliate/ringkas AI | Browser ekstraksi deskripsi manual berhasil. Resolver mock mencakup redirect aman dan penolakan login/captcha walaupun mempunyai deskripsi. Marketplace nyata dapat memblokir akses. |
+| Affiliate manual | 22 angle; delapan pilihan acak ber-seed untuk Semua formula, tiga versi angle tertentu; tanpa harga menyingkirkan Hitung harga/Hemat | Browser menghasilkan delapan kartu dan delapan penilaian struktur. Tes memastikan perubahan seed dan tiga versi khusus. Teks mandiri dan dedup sumber belum identik. |
+| Affiliate AI | Lima otomatis, opsi tiga versi manual, isi detail produk dengan AI, fallback template berlabel | Kontrak mock lulus; input detail dan hasil nyata menunggu key pengguna. Fallback tidak mengaku sukses AI. |
+| Penilaian affiliate | Skor struktur 0–100, delapan kriteria/alasan dan struktur terlengkap; copy post/balasan/semua, simpan/favorit | Heuristik mandiri yang transparan, bukan prediksi viral atau jaminan komisi. Angka tidak mengaku sama dengan algoritme sumber. |
+| Galeri | Semua/Teks/Favorit, cari/platform, modal lengkap, copy/continue/delete/favorit, pagination 40 | Browser simpan→modal→favorit→Escape berhasil. Pagination memakai halaman lokal, berbeda dari cursor/Muat lagi sumber; koleksi >40 belum diuji di browser. |
+| CMS/cloud/auth | Passkey aktif, bootstrap tetap dicabut; D1 privat/origin/CAS; JWT wajib bila Access dikonfigurasi | Setelah deploy baru, Muat dari cloud berhasil dengan sesi CMS. Probe anonim state/AI/product-link=401; health/editorial=200. |
+| Seluler/a11y | Tata letak responsif dan menu seluler | Smoke test lokal lebar aktual375 tanpa overflow halaman untuk beranda/menu/form affiliate. Seluruh perangkat dan aksesibilitas otomatis belum diuji. |
 
-## Penerimaan yang masih perlu diperiksa
+Validasi root terakhir: **49/49 tes, check, build lulus**. Tes Gemini/marketplace menggunakan mock; SQLite lokal nyata memeriksa isolasi owner/CAS. Versi produksi baru: `5b65e96b-2cd8-4eb7-8b64-de0d769f5717`. CMS tidak diubah pada revisi ini; CI per commit dicatat di [deployment](deployment.md).
 
-- Enam scene memiliki timecode berurutan, tidak tumpang tindih, dan berakhir pada 15/30/60 detik sesuai pilihan.
-- Planner menghasilkan jumlah hari yang benar, sembilan format yang dijelaskan implementasi, serta pembulatan rasio 3:2 yang transparan untuk periode yang tidak habis dibagi lima.
-- Semua field produk dan filter galeri bekerja setelah reload; jangan menyimpulkan model upload atau satuan komisi sumber dari dugaan.
-- Published-only editorial tidak membocorkan draft; state privat mengisolasi dua pemilik, origin PUT dan CAS berlaku pada produksi.
-- Mobile diuji pada clientWidth yang benar-benar berubah; tidak ada klaim aksesibilitas otomatis lulus.
-
-11 tes root, check/build, dan CI awal memberi bukti dengan cakupan masing-masing; tidak menggantikan penerimaan setiap kombinasi UI atau CMS final. Lihat [progress](progress.md) dan [backlog](backlog.md).
+Penerimaan tersisa: key nyata dimasukkan sendiri melalui Akun; uji sukses/error Gemini, auto-save setelah reload, pengaruh gaya, semua kombinasi format dan transisi, galeri >40, keyboard/perangkat, serta perbandingan visual rinci. Fungsi media/asisten/admin dalam bundle sumber tidak masuk cakupan tanpa bukti terjangkau pada mode ini. Jangan menyatakan semua sama persis hanya karena daftar fitur tersedia atau tes lulus.

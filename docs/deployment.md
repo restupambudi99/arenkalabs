@@ -1,5 +1,11 @@
 # Deployment
 
+## Rilis kesetaraan dan Gemini — 15 Desember 2026
+
+Worker aplikasi telah diperbarui ke versi `5b65e96b-2cd8-4eb7-8b64-de0d769f5717`, custom domain tetap `labs.arenka.biz.id`. Binding DB/CMS/ASSETS dipertahankan. CMS tidak diubah atau dideploy ulang. Tidak ada migrasi baru atau secret Gemini server: key diberikan pengguna untuk tiap permintaan.
+
+Sebelum deploy: 49/49 tes root, check dan build lulus; Wrangler dry-run berhasil. Setelah deploy: panel key terlihat di browser, Muat dari cloud berhasil dengan sesi CMS. Probe anonim health/editorial 200; state/AI/product-link 401. Panggilan Gemini memakai key nyata belum diuji; jaringan pada suite otomatis memakai mock. Hasil historis di bawah tetap terikat versi lamanya.
+
 Aplikasi berhasil dideploy pada custom domain [labs.arenka.biz.id](https://labs.arenka.biz.id). Versi tercatat: 00cb282b-bcef-40c6-aafc-7554f2321088. Catatan versi ini tidak menyatakan seluruh perubahan berikutnya sudah terdeploy. CMS arenkalabs-cms sudah dideploy; integrasi root berhasil dengan binding DB, CMS, dan ASSETS. Probe produksi selesai: health 200, editorial 200, state anonim 401, bootstrap 200, setup langsung 503.
 
 ## Resource aktual
@@ -78,4 +84,4 @@ Probe CMS: editorial 200; identity anonim dan cookie palsu 401; bootstrap tanpa 
 
 Belum ada pengguna terdaftar. Langkah fungsional tersisa adalah login/session 200 dan cloud sync produksi setelah pengguna mendaftarkan passkey sendiri melalui [bootstrap CMS](https://labs.arenka.biz.id/cms/bootstrap). Kunci operator tersedia lokal di cms/.bootstrap-token dan diabaikan Git; nilainya tidak boleh disalin ke dokumentasi, chat, URL, log, atau Notion. Ikuti CMS README untuk menghapus secret/file/cookie bootstrap setelah setup.
 
-Mobile dan aksesibilitas otomatis belum terverifikasi; keterbatasan visual ini terpisah dari keberhasilan deploy. Sebelum perubahan skema atau pemulihan D1, siapkan cadangan dan tinjau dampak data.
+Smoke test lokal 15 Desember pada lebar aktual 375 px mencakup beranda, menu navigasi dan form affiliate tanpa overflow horizontal (clientWidth = scrollWidth = 375). Seluruh alur/perangkat dan aksesibilitas otomatis belum diverifikasi; rincian ada di [desain](design.md).  keterbatasan visual ini terpisah dari keberhasilan deploy. Sebelum perubahan skema atau pemulihan D1, siapkan cadangan dan tinjau dampak data.
