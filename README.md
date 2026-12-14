@@ -23,7 +23,7 @@ Delapan navigasi: Beranda, Script, Rencana, Threads Shopee, FB Shopee, Produk, G
 
 Autentikasi privat memiliki dua cabang: bila konfigurasi Access tersedia, JWT wajib dan tidak ada fallback; jika tidak, aplikasi memvalidasi sesi melalui service binding CMS `/api/identity`. Identitas CMS menghasilkan pemilik `emdash:<id>`. `/api/health` dan `/api/editorial` bersifat publik; editorial hanya memuat konten terbitan. Enrollment Access tidak diperlukan untuk jalur sesi CMS. Detail ada di [arsitektur](docs/architecture.md).
 
-CMS EmDash 1.7.1 berada di `cms/` sebagai proyek Astro/Worker terpisah untuk templat editorial dan panduan. Penyimpanan CMS terpisah dari D1 aplikasi. Worker CMS arenkalabs-cms berhasil dideploy dan diintegrasikan ke aplikasi utama melalui binding CMS. Admin memakai /_emdash/admin pada domain aplikasi dan /cms mengarah ke admin. CMS: **4/4 tes lulus, check 0 error, build lulus**. D1 CMS memiliki 99 migrasi dan 2 koleksi. Rincian ada di [CMS README](cms/README.md). Wrangler dipin 4.173.1. Batas nol dependensi runtime berlaku untuk aplikasi utama, bukan toolchain CMS.
+CMS EmDash 1.7.1 berada di `cms/` sebagai proyek Astro/Worker terpisah untuk templat editorial dan panduan. Penyimpanan CMS terpisah dari D1 aplikasi. Worker CMS arenkalabs-cms berhasil dideploy dan diintegrasikan ke aplikasi utama melalui binding CMS. Admin memakai /_emdash/admin pada domain aplikasi dan /cms mengarah ke admin. CMS: **5/5 tes lulus, check 0 error, build lulus**. D1 CMS memiliki 99 migrasi dan 2 koleksi. Rincian ada di [CMS README](cms/README.md). Wrangler dipin 4.173.1. Batas nol dependensi runtime berlaku untuk aplikasi utama, bukan toolchain CMS.
 
 CI memiliki job aplikasi utama dan job CMS terpisah. Job CMS menggunakan Node 24, cache dari `cms/package-lock.json`, lalu npm ci/test/check/build. Tidak ada deployment di CI.
 
@@ -41,8 +41,12 @@ CI memiliki job aplikasi utama dan job CMS terpisah. Job CMS menggunakan Node 24
 
 Source upstream dan hasil REA mentah tidak dipublikasikan. Mobile dan aksesibilitas otomatis belum dinyatakan lulus.
 
-## Aktivasi sesi pengguna
+## Status produksi setelah aktivasi
 
-Integrasi terbaru berhasil dideploy pada versi `00cb282b-bcef-40c6-aafc-7554f2321088`, dengan binding **DB + CMS + ASSETS**. Hasil root: **11 tes lulus**; CMS: **4/4 tes, check 0 error, build lulus**. Probe CMS menghasilkan editorial 200, identity anonim maupun cookie palsu 401, bootstrap tanpa kunci 503, dan setup dengan kunci sah 200. Probe produksi selesai: health 200 (storage dan CMS configured), editorial 200 dengan templates[] dan guides[], state anonim 401, /cms/bootstrap 200, setup langsung 503. Halaman Panduan menampilkan kondisi belum ada konten dengan benar.
+Passkey admin sudah didaftarkan pengguna. Login CMS dan sinkronisasi D1 telah diuji melalui studio: satu draf berlabel Contoh disimpan ke cloud, kemudian dimuat kembali setelah refresh. Query agregat D1 mengonfirmasi satu workspace dan satu draf.
 
-Belum ada pengguna yang terdaftar. Untuk menyelesaikan login/session 200 dan cloud sync produksi, buka [bootstrap CMS](https://labs.arenka.biz.id/cms/bootstrap), salin kunci operator dari berkas lokal `cms/.bootstrap-token` yang diabaikan Git, lalu daftarkan passkey sendiri pada setup EmDash. Jangan menyalin kunci ke chat, URL, log, repositori, atau Notion. Kunci tidak dicantumkan dalam dokumentasi. Setelah setup selesai, hapus secret/file/cookie bootstrap sesuai [panduan CMS](cms/README.md).
+Panduan **Mulai membuat konten di Arenka Labs** sudah diterbitkan. Siklus draft → publish → unpublish → publish ulang telah diverifikasi di API dan studio. Versi draf tidak muncul di respons publik.
+
+Kunci bootstrap sementara telah dicabut dan salinan file lokal dihapus. `/cms/bootstrap` kini menghapus cookie bootstrap lalu mengarah ke admin; pengguna anonim diarahkan ke login. Passkey dan sinkronisasi pengguna tetap bekerja. Versi kode CMS untuk penutupan ini: `d51911c6-a4f1-4eee-8c91-cae9edb4546d`; pencabutan secret dilakukan setelah deploy kode.
+
+Buka [studio](https://labs.arenka.biz.id) atau [admin CMS](https://labs.arenka.biz.id/_emdash/admin/). Sinkronisasi cloud tetap manual melalui Pengaturan → Muat dari cloud / Simpan ke cloud. Ekspor cadangan sebelum memuat data cloud yang sudah berisi.

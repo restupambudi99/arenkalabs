@@ -1,10 +1,14 @@
 ---
 import { env } from 'cloudflare:workers';
-import { matchesBootstrapToken } from '../lib/bootstrap';
+import { isSetupComplete, matchesBootstrapToken } from '../lib/bootstrap';
 Astro.response.headers.set('Cache-Control', 'no-store');
 // no-referrer membuat Origin POST formulir menjadi null di browser.
 // Gunakan kebijakan ini agar kiriman same-origin tetap dapat diverifikasi.
 Astro.response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+if (await isSetupComplete((env as unknown as { CMS_DB: D1Database }).CMS_DB)) {
+  Astro.cookies.delete('__Host-cms-bootstrap', { path: '/' });
+  return Astro.redirect('/_emdash/admin/', 303);
+}
 let invalid = false;
 if (Astro.request.method === 'POST') {
   const expectedOrigin = (env as unknown as { EMDASH_SITE_URL?: string }).EMDASH_SITE_URL ?? Astro.url.origin;

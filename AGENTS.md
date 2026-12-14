@@ -17,13 +17,15 @@ Aplikasi utama memakai JavaScript ESM, Node.js 24, nol dependensi runtime, dan s
 - Jalur sesi CMS tidak membutuhkan enrollment Access. Jangan mengubah kontrak ini menjadi kewajiban JWT untuk semua pengguna.
 - localStorage tetap menjadi fallback. Gagal sinkronisasi tidak boleh menghapus data lokal atau ditampilkan sebagai berhasil.
 
+Setup admin produksi telah selesai. Kunci bootstrap sudah dicabut dan file lokal dihapus; jangan mengaktifkan kembali bootstrap untuk login rutin. Gunakan passkey melalui admin CMS.
+
 ## Bukti dan pemeriksaan
 
 Gunakan UI-001 dan seterusnya hanya untuk observasi sumber di [ledger](docs/evidence-ledger.md); bukan REA Evidence ID. REA CLI menganalisis dua modul JS publik secara statis. Jangan menyimpulkan perilaku runtime/backend atau menyalin source upstream. evidence/rea-analysis.json diabaikan Git dan tidak boleh dipublikasikan. Jangan menyimpan token, cookie, atau data pribadi ke repositori.
 
 Output afiliasi lokal adalah templat manual, bukan AI atau prediksi. Eksekusi Gemini sumber tidak diketahui. Bedakan hasil lokal, hasil CI per commit, deployment per versi, dan pengujian produksi. Jangan menganggap versi deploy lama mencakup semua revisi terbaru.
 
-Root: npm test (hanya tests/*.test.js), npm run check, npm run build. CMS memiliki npm ci/test/check/build sendiri. CI memakai job terpisah; tidak ada deploy otomatis. Hasil terbaru 11 tes root lulus; CMS 4/4 tes, check 0 error, dan build lulus. Lihat [progress](docs/progress.md) dan [deployment](docs/deployment.md).
+Root: npm test (hanya tests/*.test.js), npm run check, npm run build. CMS memiliki npm ci/test/check/build sendiri. CI memakai job terpisah; tidak ada deploy otomatis. Hasil terbaru 11 tes root lulus; CMS 5/5 tes, check 0 error, dan build lulus. Lihat [progress](docs/progress.md) dan [deployment](docs/deployment.md).
 
 Desain menggunakan design-taste-frontend, arah framed-sheet seed 40617774. Mobile belum terverifikasi karena override viewport tidak mengubah clientWidth 1581. Jangan mengklaim inspector atau aksesibilitas otomatis lulus.
 

@@ -1,5 +1,7 @@
 # CMS editorial Arenka Labs
 
+**Produksi sudah selesai setup.** Passkey admin dan sinkronisasi D1 terverifikasi. Secret bootstrap sudah dicabut dan file lokal dihapus. Gunakan admin CMS untuk login rutin; instruksi bootstrap di bawah hanya untuk instalasi baru.
+
 Worker Astro terpisah bernama `arenkalabs-cms`, memakai **EmDash 1.7.1 asli**, adapter D1/R2 resmi 1.7.1, Astro 7.3.2, adapter Cloudflare 14.3.1, dan Wrangler **4.173.1**. Aplikasi utama tetap vanilla dan tidak bergantung pada paket CMS.
 
 ## Instalasi dan pemeriksaan
@@ -100,3 +102,9 @@ Integrasi hostname main dan service binding dilakukan oleh agen utama; probe di 
 Header `Referrer-Policy: no-referrer` pada halaman bootstrap membuat POST formulir browser membawa origin `null` dan ditolak sebelum validasi kunci. Kebijakan diganti menjadi `strict-origin-when-cross-origin`; pemeriksaan origin tetap ketat.
 
 CMS telah dideploy ulang pada versi `0a05a4d1-6770-4db5-af3b-7f173d9404aa`. Empat tes CMS, typecheck (0 error/warning), dan build lulus. Uji browser input palsu kini menampilkan `Kunci tidak valid`, sehingga origin same-site sudah lolos pemeriksaan. Probe produksi origin sendiri menghasilkan 403 untuk kunci palsu; origin asing dan `null` tetap 403 `Origin ditolak`. Kunci operator pengguna tidak dibaca atau dipakai untuk pengujian. Pendaftaran passkey tetap dilakukan pengguna.
+
+## Aktivasi produksi setelah pendaftaran passkey
+
+Setup sudah lengkap dan satu akun aktif terkonfirmasi. Dashboard admin, Muat dari cloud dan Simpan ke cloud bekerja memakai sesi nyata. Satu panduan penggunaan diuji draft/publish/unpublish/publish ulang dan ditinggalkan published.
+
+`isSetupComplete()` dipakai bersama oleh gate dan halaman bootstrap. Setelah opsi setup benar dan pengguna aktif tersedia, halaman bootstrap menghapus cookie operator lalu 303 ke admin. Nilai salah, database kosong atau kegagalan baca tidak membuka setup publik. Lima tes CMS, typecheck dan build lulus. Versi kode deploy ini `d51911c6-a4f1-4eee-8c91-cae9edb4546d`; secret CMS_BOOTSTRAP_TOKEN dicabut sesudahnya dan salinan lokal dihapus. Sesi admin dan pembacaan D1 tetap bekerja setelah pencabutan.

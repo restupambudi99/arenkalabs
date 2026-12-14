@@ -14,8 +14,8 @@ Label UI merujuk [observasi sumber](evidence-ledger.md), bukan ID REA. Tujuan ke
 | Galeri | UI-008 | All/text/favorite; penyimpanan hasil diuji, seluruh filter/persistence belum dinyatakan lulus menyeluruh |
 | AI | UI-009 | Keluaran lokal templat manual, bukan AI/prediksi; eksekusi Gemini sumber tidak diketahui |
 | Storage | UI-010 | localStorage dan D1 merupakan keputusan mandiri; backend sumber tidak teramati |
-| Cloud/auth | Kebutuhan proyek | Deploy aplikasi dan migrasi berhasil; JWT wajib saat Access dikonfigurasi, selain itu sesi CMS; pengujian produksi binding final tetap diperlukan |
-| CMS | Kebutuhan proyek | EmDash terpisah berhasil dideploy; 4/4 tes, check/build lulus; login dan sync menunggu passkey |
+| Cloud/auth | Kebutuhan proyek | Deploy aplikasi dan migrasi berhasil; JWT wajib saat Access dikonfigurasi, selain itu sesi CMS; login admin dan simpan/muat D1 produksi terverifikasi untuk satu akun |
+| CMS | Kebutuhan proyek | EmDash terpisah berhasil dideploy; 5/5 tes, check/build lulus; sesi login, sinkronisasi dan siklus publikasi produksi terverifikasi |
 
 ## Penerimaan yang masih perlu diperiksa
 
